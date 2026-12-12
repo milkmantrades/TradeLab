@@ -31,7 +31,7 @@
     const queue = [[srcRoot, clone]];
     for (let i = 0; i < srcAll.length; i++) queue.push([srcAll[i], dstAll[i]]);
     for (const [src, dst] of queue) {
-      if (!(src instanceof Element)) continue;
+      if (!(src instanceof Element) || !(dst instanceof Element)) continue;
       const cs = getComputedStyle(src);
       let style = '';
       for (let i = 0; i < cs.length; i++) {
@@ -79,6 +79,7 @@
 
     for (const card of cards) {
       const clone = card.cloneNode(true);
+      inlineStyles(card, clone);
       strip(clone);
       // Force-show even if currently hidden in the live page.
       clone.style.display = 'block';
@@ -91,7 +92,6 @@
       clone.style.width = '100%';
       clone.style.minHeight = '';
       clone.style.height = '';
-      inlineStyles(card, clone);
       stack.appendChild(clone);
     }
 

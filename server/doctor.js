@@ -1371,6 +1371,7 @@ export function computeDoctor(trades, { rValue, from, to } = {}) {
     rolling_sharpe_5:  rollingSharpe(daily, 5,  { minTrades: LADDER_MIN_TRADES.d5 }),
     rolling_sharpe_10: rollingSharpe(daily, 10, { minTrades: LADDER_MIN_TRADES.d10 }),
     rolling_sharpe_30: rollingSharpe(daily, 30),
+    rolling_edge_concentration_5:  rollingEdgeConcentration(closed, daily, 5),
     rolling_edge_concentration_30: rollingEdgeConcentration(closed, daily, 30),
     cumulative_r: cumulativeRSeries(daily),
     weekday: calcBestWorstWeekday(daily),

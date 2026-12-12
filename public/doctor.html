@@ -27,12 +27,75 @@
     padding:14px 16px; background:var(--ink-2); border:1px solid var(--line);
     border-radius:14px; margin-bottom:18px; }
   .doc-settings .field { display:flex; flex-direction:column; gap:5px; }
+  .doc-settings .field[hidden] { display:none; }  /* attr beats the flex rule above */
   .doc-settings label { font-family:var(--mono); font-size:10px; letter-spacing:0.16em;
     text-transform:uppercase; color:var(--muted); }
   .doc-settings .text, .doc-settings select { background:#0a0b0e; color:var(--text);
     border:1px solid var(--line); border-radius:8px; padding:8px 10px;
     font-family:var(--mono); font-size:13px; min-width:140px; }
   .doc-settings .text:focus, .doc-settings select:focus { border-color:var(--amber); outline:none; }
+
+  /* ---- mode toggle + date stepper ---- */
+  .mode-toggle { display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:#0a0b0e; }
+  .mode-btn { background:transparent; border:none; color:var(--muted); font-family:var(--mono);
+    font-size:12px; letter-spacing:0.06em; padding:8px 16px; cursor:pointer; border-right:1px solid var(--line); }
+  .mode-btn:last-child { border-right:none; }
+  .mode-btn.active { background:var(--amber); color:#1a1206; font-weight:600; }
+  .mode-btn:not(.active):hover { color:var(--text); }
+  .date-step { display:flex; align-items:center; gap:6px; }
+  .date-step .step-btn { width:34px; height:36px; border:1px solid var(--line); border-radius:8px;
+    background:#0a0b0e; color:var(--text); font-size:15px; cursor:pointer; }
+  .date-step .step-btn:hover:not(:disabled) { border-color:var(--amber); color:var(--amber); }
+  .date-step .step-btn:disabled { opacity:0.3; cursor:not-allowed; }
+
+  /* ---- session review ---- */
+  .sess-hero { display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center;
+    padding:26px 28px; border:1px solid var(--line); border-radius:18px;
+    background:linear-gradient(140deg, var(--ink-2), var(--panel) 70%); margin-bottom:22px; }
+  .sess-hero .net { border-right:1px solid var(--line-soft); padding-right:28px; }
+  .sess-hero .net .lbl { font-family:var(--mono); font-size:10px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .sess-hero .net .big { font-family:var(--serif); font-size:64px; line-height:0.95; letter-spacing:-0.03em; }
+  .sess-hero .net .r { font-family:var(--mono); font-size:14px; color:var(--muted); margin-top:6px; }
+  .sess-hero .when h2 { font-family:var(--serif); font-size:28px; margin:0 0 4px; }
+  .sess-hero .when .meta { font-family:var(--mono); font-size:12px; color:var(--muted); }
+  .sess-hero .when .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .sess-hero .chip { font-family:var(--mono); font-size:11px; padding:5px 10px; border-radius:8px;
+    border:1px solid var(--line-soft); background:#0a0b0e; color:var(--muted); }
+  .sess-hero .chip b { color:var(--text); font-weight:600; }
+  .pos { color:#8fd49a; } .neg { color:#f08274; } .neu { color:var(--text); }
+
+  .finding.good .tag { background:#2c523622; color:#8fd49a; border:1px solid #2c5236; }
+  .finding.info .tag { background:#1c2c4a33; color:#7aa8d8; border:1px solid #24344f; }
+  .finding.warn .tag { background:var(--amber-soft); color:var(--amber); border:1px solid var(--line); }
+  .finding.bad  .tag { background:#4a1c1c33; color:#f08274; border:1px solid #4a1c1c; }
+
+  .eq-wrap { border:1px solid var(--line); border-radius:14px; background:var(--ink-2); padding:16px; }
+  .eq-svg { width:100%; height:200px; display:block; }
+  .eq-stats { display:flex; gap:22px; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid var(--line-soft); }
+  .eq-stats .s .l { font-family:var(--mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+  .eq-stats .s .v { font-family:var(--serif); font-size:22px; margin-top:2px; }
+
+  .daybars { display:grid; grid-auto-flow:column; gap:10px; align-items:end; min-height:160px;
+    grid-auto-columns:1fr; padding:6px 0; }
+  .daybars .col { display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; }
+  .daybars .bar { width:100%; max-width:64px; border-radius:6px 6px 0 0; min-height:3px; }
+  .daybars .bv { font-family:var(--mono); font-size:11px; }
+  .daybars .bl { font-family:var(--mono); font-size:10px; color:var(--muted); text-align:center; }
+  .daybars .zero { height:1px; background:var(--line); margin:4px 0; }
+
+  /* vs-baseline comparison rows */
+  .vsb { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--ink-2); }
+  .vsb .row { display:grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap:10px; align-items:center;
+    padding:11px 16px; border-bottom:1px solid var(--line-soft); }
+  .vsb .row:last-child { border-bottom:none; }
+  .vsb .row.head { background:#0a0b0e; }
+  .vsb .row.head span { font-family:var(--mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+  .vsb .k { font-family:var(--mono); font-size:12px; color:var(--text); }
+  .vsb .p { font-family:var(--serif); font-size:18px; }
+  .vsb .b { font-family:var(--mono); font-size:13px; color:var(--muted); }
+  .vsb .d { font-family:var(--mono); font-size:12px; text-align:right; min-width:64px; }
+  .vsb .d.good { color:#8fd49a; } .vsb .d.bad { color:#f08274; } .vsb .d.flat { color:var(--muted); }
 
   .info-stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap:10px; margin-bottom:20px; }
@@ -249,27 +312,51 @@
   <div class="hero">
     <span class="eyebrow" id="eyebrow">Trade Doctor</span>
     <h1 class="h-title">Trade Doctor</h1>
-    <p class="h-sub">Objective evaluation of your trading decisions, normalized into R-multiples. Grades the quality of decisions, not account-level returns.</p>
+    <p class="h-sub" id="heroSub">Review how well you traded a single day or week — give-back, discipline, and risk vs your own normal. Switch to All-time to grade your long-run edge.</p>
   </div>
 
   <div class="doc-settings">
     <div class="field">
-      <label for="rValue">Typical $ risk per trade (R-value)</label>
-      <input class="text" id="rValue" type="number" step="1" min="1" max="100000" placeholder="e.g. 100"/>
+      <label>Mode</label>
+      <div class="mode-toggle" id="modeToggle">
+        <button class="mode-btn active" data-mode="day">Day</button>
+        <button class="mode-btn" data-mode="week">Week</button>
+        <button class="mode-btn" data-mode="all">All-time</button>
+      </div>
     </div>
     <div class="field">
+      <label for="rValue">$ risk per trade (R)</label>
+      <input class="text" id="rValue" type="number" step="1" min="1" max="100000" placeholder="e.g. 100"/>
+    </div>
+    <div class="field session-only">
+      <label for="accountSize">Account size ($, optional)</label>
+      <input class="text" id="accountSize" type="number" step="100" min="1" max="100000000" placeholder="e.g. 50000"/>
+    </div>
+
+    <div class="field session-only">
+      <label id="dateStepLabel">Day</label>
+      <div class="date-step">
+        <button class="step-btn" id="datePrev" title="Previous">←</button>
+        <input class="text" id="sessionDate" type="date"/>
+        <button class="step-btn" id="dateNext" title="Next">→</button>
+      </div>
+    </div>
+
+    <div class="field range-only" hidden>
       <label for="fromDate">From</label>
       <input class="text" id="fromDate" type="date"/>
     </div>
-    <div class="field">
+    <div class="field range-only" hidden>
       <label for="toDate">To</label>
       <input class="text" id="toDate" type="date"/>
     </div>
+
     <div class="field">
       <label>&nbsp;</label>
       <button class="btn primary" id="evaluate">evaluate →</button>
     </div>
-    <div class="field" style="flex-basis:100%;">
+
+    <div class="field range-only" hidden style="flex-basis:100%;">
       <label>Quick range</label>
       <div class="preset-row" id="presetRow">
         <button class="preset-chip" data-days="7">7d</button>
@@ -294,6 +381,9 @@
 const LS_R = 'tl.doctor.r';
 const LS_FROM = 'tl.doctor.from';
 const LS_TO = 'tl.doctor.to';
+const LS_ACCOUNT = 'tl.doctor.account';
+const LS_MODE = 'tl.doctor.mode';
+const LS_DATE = 'tl.doctor.date';
 
 const $ = (s, el = document) => el.querySelector(s);
 
@@ -786,14 +876,14 @@ function renderTrajectory(d) {
         ${legend([{color:'#8fd49a', label:'Cumulative R'},{color:'#f0b341', label:'Linear fit', style:'dash'}])}
         <div class="chart-host" data-chart="cum_r"></div>
       </div>
-      ${(d.series.rolling_edge_concentration_30 || []).some(p => p.value != null) ? `
+      ${((d.series.rolling_edge_concentration_5 || []).some(p => p.value != null) || (d.series.rolling_edge_concentration_30 || []).some(p => p.value != null)) ? `
       <div class="chart-box">
-        <div class="title"><h4>Edge Concentration</h4><span class="sub">rolling 30d</span></div>
-        ${legend([{color:'#f08274', label:'Top 10% / total PnL'}])}
-        <div class="chart-host" data-chart="edge_30"></div>
+        <div class="title"><h4>Edge Concentration</h4><span class="sub">rolling windows · top 10% / total PnL</span></div>
+        ${legend([{color:'#8fd49a', label:'5-day'},{color:'#f08274', label:'30-day'}])}
+        <div class="chart-host" data-chart="edge_concentration"></div>
       </div>` : `
       <div class="chart-box">
-        <div class="title"><h4>Edge Concentration</h4><span class="sub">rolling 30d</span></div>
+        <div class="title"><h4>Edge Concentration</h4><span class="sub">rolling windows · top 10% / total PnL</span></div>
         <div style="padding:24px 12px; color:var(--muted); font-family:var(--mono); font-size:11px; line-height:1.6;">
           Edge concentration could not be plotted — see the metric card above for explanation. The ratio is undefined
           when total PnL is non-positive or the bottom 90% of trades lost more than the top 10% earned.
@@ -996,15 +1086,342 @@ function attachLongTermCharts(d) {
     }
     mountSingle('[data-chart="cum_r"]', cum.points, '#8fd49a', overlay);
   }
-  mountSingle('[data-chart="edge_30"]', d.series.rolling_edge_concentration_30, '#f08274', null);
+  mountMulti('[data-chart="edge_concentration"]', [
+    { color: '#8fd49a', data: d.series.rolling_edge_concentration_5  },
+    { color: '#f08274', data: d.series.rolling_edge_concentration_30 },
+  ]);
+}
+
+// ---------- Session review (day / week) ----------
+
+const sMoney     = (v, dp = 0) => (v == null || !Number.isFinite(v)) ? '—' : (v < 0 ? '−' : '') + '$' + Math.abs(v).toLocaleString(undefined, { maximumFractionDigits: dp });
+const sSignMoney = (v, dp = 0) => (v == null || !Number.isFinite(v)) ? '—' : (v >= 0 ? '+' : '−') + '$' + Math.abs(v).toLocaleString(undefined, { maximumFractionDigits: dp });
+const sR    = (v) => (v == null || !Number.isFinite(v)) ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2) + 'R';
+const sPct0 = (v) => (v == null || !Number.isFinite(v)) ? '—' : Math.round(v * 100) + '%';
+const sPct1 = (v) => (v == null || !Number.isFinite(v)) ? '—' : (v * 100).toFixed(1) + '%';
+const sNum1 = (v) => (v == null || !Number.isFinite(v)) ? '—' : v.toFixed(1);
+const sPF   = (v) => (v == null) ? '—' : (!Number.isFinite(v) ? '∞' : v.toFixed(2));
+const holdMin = (m) => {
+  if (m == null || !Number.isFinite(m)) return '—';
+  if (m < 1) return Math.round(m * 60) + 's';
+  if (m < 60) return m.toFixed(m < 10 ? 1 : 0) + 'm';
+  const h = m / 60; return h.toFixed(h < 10 ? 1 : 0) + 'h';
+};
+const NOTE_TAG = { good: 'Strength', warn: 'Watch', bad: 'Flag', info: 'Note' };
+
+function sessHero(d) {
+  const s = d.summary, scope = d.period.scope;
+  const cls = s.net > 0 ? 'pos' : (s.net < 0 ? 'neg' : 'neu');
+  const meta = scope === 'week'
+    ? `${d.period.trading_days} trading day${d.period.trading_days === 1 ? '' : 's'} · gross ${sSignMoney(s.gross)} · fees ${sMoney(s.fees)}`
+    : `gross ${sSignMoney(s.gross)} · fees ${sMoney(s.fees)} · median hold ${holdMin(s.median_hold_min)}`;
+  return `
+    <div class="sess-hero">
+      <div class="net">
+        <div class="lbl">Net P&L · ${scope}</div>
+        <div class="big ${cls}">${sSignMoney(s.net)}</div>
+        <div class="r">${sR(s.net_r)}</div>
+      </div>
+      <div class="when">
+        <h2>${d.period.label}</h2>
+        <div class="meta">${meta}</div>
+        <div class="chips">
+          <span class="chip">Win rate <b>${sPct0(s.win_rate)}</b></span>
+          <span class="chip"><b>${s.winners}</b>W / <b>${s.losers}</b>L</span>
+          <span class="chip">Profit factor <b>${sPF(s.profit_factor)}</b></span>
+          <span class="chip">Avg win <b>${sMoney(s.avg_win)}</b></span>
+          <span class="chip">Avg loss <b>${sMoney(s.avg_loss)}</b></span>
+        </div>
+      </div>
+    </div>`;
+}
+
+function sessNotes(d) {
+  if (!d.notes || !d.notes.length) return '';
+  const cards = d.notes.map(n => `
+    <div class="finding ${n.type}"><span class="tag">${NOTE_TAG[n.type] || 'Note'}</span><p>${n.text}</p></div>`).join('');
+  return `
+    <section>
+      <div class="section-head"><h3>The read</h3><span class="sub">execution notes for this ${d.period.scope}</span></div>
+      <div class="findings">${cards}</div>
+    </section>`;
+}
+
+function weekBars(c) {
+  const max = Math.max(1, ...c.day_bars.map(b => Math.abs(b.net)));
+  return `<div class="daybars">${c.day_bars.map(b => {
+    const h = Math.round(Math.abs(b.net) / max * 120) + 3;
+    const col = b.net >= 0 ? '#8fd49a' : '#f08274';
+    return `<div class="col">
+      <div class="bv ${b.net >= 0 ? 'pos' : 'neg'}">${sSignMoney(b.net)}</div>
+      <div class="bar" style="height:${h}px; background:${col};" title="${b.date} · ${b.trades} trades · win ${sPct0(b.win_rate)}"></div>
+      <div class="bl">${b.weekday}<br>${b.trades}t</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function sessGiveback(d) {
+  const c = d.curve;
+  const gb = c.giveback_pct != null ? sPct0(c.giveback_pct) : (c.round_tripped ? 'round-trip' : '—');
+  let body, title, sub;
+  if (c.mode === 'day') {
+    title = 'Intraday equity & give-back'; sub = 'realized cumulative P&L through the session';
+    body = `
+      <div class="eq-wrap">
+        <div class="eq-host" id="eqHost" style="height:200px;"></div>
+        <div class="eq-stats">
+          <div class="s"><div class="l">Session peak</div><div class="v pos">${sSignMoney(c.peak)}${c.peak_t ? ` <span style="font-size:12px;color:var(--muted)">@${c.peak_t}</span>` : ''}</div></div>
+          <div class="s"><div class="l">Close</div><div class="v ${c.close >= 0 ? 'pos' : 'neg'}">${sSignMoney(c.close)}</div></div>
+          <div class="s"><div class="l">Give-back</div><div class="v">${gb}</div></div>
+          <div class="s"><div class="l">Max adverse</div><div class="v neg">${sSignMoney(c.max_adverse)}</div></div>
+        </div>
+      </div>`;
+  } else {
+    title = 'Week equity & give-back'; sub = 'cumulative P&L by trading day';
+    body = `
+      <div class="eq-wrap">
+        ${weekBars(c)}
+        <div class="eq-stats">
+          <div class="s"><div class="l">Week peak</div><div class="v pos">${sSignMoney(c.peak)}${c.peak_date ? ` <span style="font-size:12px;color:var(--muted)">${c.peak_date}</span>` : ''}</div></div>
+          <div class="s"><div class="l">Close</div><div class="v ${c.close >= 0 ? 'pos' : 'neg'}">${sSignMoney(c.close)}</div></div>
+          <div class="s"><div class="l">Give-back</div><div class="v">${gb}</div></div>
+          <div class="s"><div class="l">Green / red days</div><div class="v">${c.green_days} / ${c.red_days}</div></div>
+        </div>
+      </div>`;
+  }
+  return `<section><div class="section-head"><h3>${title}</h3><span class="sub">${sub}</span></div>${body}</section>`;
+}
+
+function sessRisk(d) {
+  const r = d.risk, acct = r.available_account, scope = d.period.scope;
+  const ptg = Math.round(r.per_trade_guardrail_pct * 100);
+  const pdg = Math.round(r.per_day_guardrail_pct * 100);
+  const guardHit = acct && r.max_loss_pct != null && Math.abs(r.max_loss_pct) > r.per_trade_guardrail_pct;
+  const dayBreach = acct && r.per_day_breaches && r.per_day_breaches.length > 0;
+  const banner = acct ? '' : `
+    <div class="finding info" style="margin-bottom:10px;"><span class="tag">Note</span>
+      <p>Add your <b>account size</b> above to see losses and position sizes as a % of account, checked against your ${ptg}%-per-trade and ${pdg}%-per-day risk guardrails.</p></div>`;
+  const card = (l, v, h, color) => `
+    <div class="istat"${color ? ` style="border-color:${color}66; background:${color}11;"` : ''}>
+      <div class="l">${l}</div><div class="v"${color ? ` style="color:${color}"` : ''}>${v}</div><div class="h">${h}</div></div>`;
+  // Worst single-day loss vs the 10%/day guardrail.
+  const wd = r.worst_day;
+  let dayCard = '';
+  if (acct && wd) {
+    const isLoss = wd.net < 0;
+    const dayHint = scope === 'week' ? `worst of the week · limit ${pdg}%/day` : `limit ${pdg}% / day`;
+    dayCard = card(
+      scope === 'week' ? 'Worst day loss' : 'Day loss vs limit',
+      isLoss ? `${sMoney(wd.net)} · ${sPct1(Math.abs(wd.pct))}` : 'none',
+      dayBreach ? `over ${pdg}% daily guardrail` : dayHint,
+      dayBreach ? '#f08274' : null);
+  }
+  const cards = [
+    card('Avg loss', acct ? `${sMoney(r.avg_loss_abs)} · ${sPct1(Math.abs(r.avg_loss_pct))}` : sMoney(r.avg_loss_abs), `${sR(r.avg_loss_r)} per loss`),
+    card('Max single loss', acct ? `${sMoney(r.max_loss_abs)} · ${sPct1(Math.abs(r.max_loss_pct))}` : sMoney(r.max_loss_abs), guardHit ? `${sR(r.max_loss_r)} · over ${ptg}% per-trade` : `${sR(r.max_loss_r)} · limit ${ptg}%/trade`, guardHit ? '#f08274' : null),
+    dayCard,
+    card('Avg position size', acct ? `${sMoney(r.avg_size_abs)} · ${sPct1(r.avg_size_pct)}` : sMoney(r.avg_size_abs), 'capital deployed'),
+    card('Max position size', acct ? `${sMoney(r.max_size_abs)} · ${sPct1(r.max_size_pct)}` : sMoney(r.max_size_abs), 'largest single position'),
+    card('Worst loss vs avg win', r.largest_loss_vs_avg_win != null ? r.largest_loss_vs_avg_win.toFixed(2) + '×' : '—', 'one loss erases N wins'),
+  ].join('');
+  return `
+    <section>
+      <div class="section-head"><h3>Risk discipline</h3><span class="sub">loss &amp; size control${acct ? ' vs account' : ''}</span></div>
+      ${banner}
+      <div class="info-stats">${cards}</div>
+    </section>`;
+}
+
+function sessBehavior(d) {
+  const b = d.behavior;
+  const rev = b.revenge, ot = b.overtrading;
+  const card = (l, v, h, color) => `
+    <div class="istat"${color ? ` style="border-color:${color}66; background:${color}11;"` : ''}>
+      <div class="l">${l}</div><div class="v"${color ? ` style="color:${color}"` : ''}>${v}</div><div class="h">${h}</div></div>`;
+  const revVal = rev.after_loss ? `${rev.sized_up}/${rev.after_loss} sized up` : 'no post-loss trades';
+  const revHint = rev.after_loss ? `avg ${rev.avg_size_ratio_after_loss.toFixed(2)}× the prior trade` : '—';
+  const otVal = ot.pace != null ? `${ot.pace.toFixed(1)}/day` : '—';
+  const otHint = ot.baseline_pace ? `vs ${ot.baseline_pace.toFixed(1)}/day norm (${Math.round(ot.ratio * 100)}%)` : 'no baseline pace yet';
+  const cards = [
+    card('Longest win streak', `${b.win_streak}`, 'consecutive winners', b.win_streak >= 3 ? '#8fd49a' : null),
+    card('Longest loss streak', `${b.loss_streak}`, 'consecutive losers', b.loss_streak >= 3 ? '#f08274' : null),
+    card('Post-loss sizing', revVal, revHint, rev.flag ? '#f08274' : null),
+    card('Trading pace', otVal, otHint, ot.flag ? '#f0b341' : null),
+  ].join('');
+  return `
+    <section>
+      <div class="section-head"><h3>Behavior &amp; discipline</h3><span class="sub">streaks · revenge sizing · pace</span></div>
+      <div class="info-stats">${cards}</div>
+    </section>`;
+}
+
+function sessVsBaseline(d) {
+  const v = d.vs_baseline, scope = d.period.scope;
+  if (!v.available) {
+    return `
+      <section>
+        <div class="section-head"><h3>vs your baseline</h3><span class="sub">${v.baseline_label || ''}</span></div>
+        <div class="finding info"><span class="tag">Note</span>
+          <p>${v.reason || 'Not enough prior history yet.'} Once you have more trading history before this ${scope}, this panel compares it against your recent norm.</p></div>
+      </section>`;
+  }
+  const fmt = (val, f) => f === 'pf' ? sPF(val) : f === 'r' ? sR(val) : f === 'pct' ? sPct0(val) : f === 'num1' ? sNum1(val) : sMoney(val);
+  const fmtDelta = (row) => {
+    if (row.delta == null) return '·';
+    if (row.fmt === 'pct') return (row.delta >= 0 ? '+' : '−') + Math.abs(Math.round(row.delta * 100)) + 'pts';
+    if (row.fmt === 'money') return sSignMoney(row.delta);
+    if (row.fmt === 'r') return (row.delta >= 0 ? '+' : '') + row.delta.toFixed(2);
+    return (row.delta >= 0 ? '+' : '') + row.delta.toFixed(2);
+  };
+  const arrow = (dir) => dir === 'good' ? '▲' : dir === 'bad' ? '▼' : '·';
+  const rows = v.metrics.map(row => `
+    <div class="row">
+      <span class="k">${row.label}</span>
+      <span class="p ${row.dir === 'good' ? 'pos' : row.dir === 'bad' ? 'neg' : ''}">${fmt(row.period, row.fmt)}</span>
+      <span class="b">${fmt(row.baseline, row.fmt)}</span>
+      <span class="d ${row.dir}">${arrow(row.dir)} ${fmtDelta(row)}</span>
+    </div>`).join('');
+  return `
+    <section>
+      <div class="section-head"><h3>vs your baseline</h3><span class="sub">${v.baseline_label}</span></div>
+      <div class="vsb">
+        <div class="row head"><span>Metric</span><span>This ${scope}</span><span>Baseline</span><span style="text-align:right;">Δ</span></div>
+        ${rows}
+      </div>
+    </section>`;
+}
+
+function sessTiming(d) {
+  const t = d.timing;
+  if (!t) return '';
+  let heat = '';
+  if (t.cells && t.cells.length) {
+    const max = Math.max(...t.cells.map(b => Math.abs(b.net)));
+    const fmtBuck = (n) => (n >= 0 ? '+' : '−') + '$' + Math.abs(Math.round(n)).toLocaleString();
+    heat = `
+      <div class="heatmap">
+        ${t.cells.map(b => {
+          const color = b.net >= 0 ? '#8fd49a' : '#f08274';
+          const alpha = (max ? Math.round(Math.abs(b.net) / max * 64) : 0).toString(16).padStart(2, '0');
+          return `<div class="cell" style="background:${color}${alpha}; border:1px solid ${color}33;">
+            <span class="t">${b.time}</span>
+            <span class="n" style="color:${color}">${fmtBuck(b.net)}</span>
+            <span class="t" style="display:block;margin-top:2px;">${b.count} trade${b.count === 1 ? '' : 's'}</span>
+          </div>`;
+        }).join('')}
+      </div>`;
+  }
+  const tradeLine = (lbl, tr, cls) => tr ? `
+    <div class="istat"><div class="l">${lbl}</div>
+      <div class="v ${cls}">${sSignMoney(tr.net)} <span style="font-size:13px;color:var(--muted)">${sR(tr.r)}</span></div>
+      <div class="h">${(tr.symbol || '').slice(0, 36)} · ${tr.entry_t}→${tr.exit_t}${tr.duration_min != null ? ' · ' + holdMin(tr.duration_min) : ''}</div></div>` : '';
+  return `
+    <section>
+      <div class="section-head"><h3>Intraday timing</h3><span class="sub">P&L by 30-min ${t.tz_label || 'CT'} bucket</span></div>
+      ${heat}
+      <div class="info-stats" style="margin-top:12px;">
+        ${tradeLine('Best trade', t.best_trade, 'pos')}
+        ${tradeLine('Worst trade', t.worst_trade, 'neg')}
+      </div>
+    </section>`;
+}
+
+function drawEqCurve(host, curve) {
+  if (!host) return;
+  host.innerHTML = '';
+  const W = host.clientWidth || 680, H = host.clientHeight || 200;
+  const padL = 12, padR = 12, padT = 18, padB = 26;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  const pts = [{ t: '', cum: 0 }, ...curve.points];
+  const n = pts.length;
+  const xAt = (i) => padL + (W - padL - padR) * (n <= 1 ? 0.5 : i / (n - 1));
+  const vals = pts.map(p => p.cum);
+  let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals, curve.peak || 0);
+  if (hi <= lo) hi = lo + 1;
+  const yAt = (v) => padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo));
+  const up = curve.close >= 0; const col = up ? '#8fd49a' : '#f08274';
+  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+  // zero baseline
+  svg.appendChild(mk('line', { x1: padL, x2: W - padR, y1: yAt(0), y2: yAt(0), stroke: '#3a3f48', 'stroke-width': 1, 'stroke-dasharray': '2 3' }));
+  // peak line + label
+  if (curve.peak > 0) {
+    svg.appendChild(mk('line', { x1: padL, x2: W - padR, y1: yAt(curve.peak), y2: yAt(curve.peak), stroke: '#f0b341', 'stroke-width': 1, 'stroke-dasharray': '4 4', opacity: 0.6 }));
+    const lbl = mk('text', { x: W - padR, y: yAt(curve.peak) - 4, fill: '#f0b341', 'font-size': 10, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'end' });
+    lbl.textContent = 'peak ' + sSignMoney(curve.peak);
+    svg.appendChild(lbl);
+  }
+  const dLine = pts.map((p, i) => `${i ? 'L' : 'M'}${xAt(i).toFixed(1)},${yAt(p.cum).toFixed(1)}`).join(' ');
+  svg.appendChild(mk('path', { d: `${dLine} L${xAt(n - 1).toFixed(1)},${yAt(0).toFixed(1)} L${xAt(0).toFixed(1)},${yAt(0).toFixed(1)} Z`, fill: col, opacity: 0.12 }));
+  svg.appendChild(mk('path', { d: dLine, fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+  for (let i = 1; i < n; i++) {
+    const c = mk('circle', { cx: xAt(i).toFixed(1), cy: yAt(pts[i].cum).toFixed(1), r: 3, fill: pts[i].pnl >= 0 ? '#8fd49a' : '#f08274', stroke: '#0a0b0e', 'stroke-width': 1 });
+    const ttl = mk('title', {}); ttl.textContent = `${pts[i].t} · ${sSignMoney(pts[i].pnl)} → ${sSignMoney(pts[i].cum)}`;
+    c.appendChild(ttl); svg.appendChild(c);
+  }
+  host.appendChild(svg);
+}
+
+let LAST_SESSION = null;
+function drawSessionCharts(d) {
+  LAST_SESSION = d;
+  if (d.curve && d.curve.mode === 'day') drawEqCurve(document.getElementById('eqHost'), d.curve);
+}
+window.addEventListener('resize', () => {
+  if (LAST_SESSION && LAST_SESSION.curve && LAST_SESSION.curve.mode === 'day') drawEqCurve(document.getElementById('eqHost'), LAST_SESSION.curve);
+});
+
+function renderSession(d) {
+  return `
+    ${renderOutlierBanner(d)}
+    ${sessHero(d)}
+    ${sessNotes(d)}
+    ${sessGiveback(d)}
+    ${sessRisk(d)}
+    ${sessBehavior(d)}
+    ${sessVsBaseline(d)}
+    ${sessTiming(d)}`;
+}
+
+async function evaluateSession(scope, r) {
+  const date = document.getElementById('sessionDate').value;
+  const root = document.getElementById('doctor-root');
+  if (!date) {
+    root.innerHTML = `<div class="empty-state"><div class="ico">📅</div><h2>Pick a ${scope}</h2><p>Choose a ${scope === 'week' ? 'date in the week' : 'day'} to review.</p></div>`;
+    return;
+  }
+  const acct = parseFloat(document.getElementById('accountSize').value);
+  root.innerHTML = `<div class="empty-state"><div class="ico">⌛</div><h2>Reviewing your ${scope}…</h2></div>`;
+  const params = new URLSearchParams({ r: String(r), scope, date });
+  if (Number.isFinite(acct) && acct > 0) params.set('account', String(acct));
+  let d;
+  try {
+    const resp = await fetch(`/api/session?${params}`);
+    if (!resp.ok) { const e = await resp.json().catch(() => ({})); throw new Error(e.error || resp.statusText); }
+    d = await resp.json();
+  } catch (e) {
+    root.innerHTML = `<div class="empty-state"><div class="ico">⚠</div><h2>Couldn't load review</h2><p>${e.message}</p></div>`;
+    return;
+  }
+  if (d.empty) {
+    root.innerHTML = `
+      ${renderOutlierBanner(d)}
+      <div class="empty-state"><div class="ico">∅</div>
+        <h2>No trades in this ${scope}</h2>
+        <p>${d.period.label} has no closed trades. Use the ← / → arrows to step to a ${scope} with activity.</p></div>`;
+    return;
+  }
+  root.innerHTML = renderSession(d);
+  drawSessionCharts(d);
 }
 
 // ---------- Main flow ----------
 
 async function evaluate() {
+  const mode = (document.querySelector('.mode-btn.active') || {}).dataset?.mode || 'day';
   const r = parseFloat(document.getElementById('rValue').value);
-  const from = document.getElementById('fromDate').value || '';
-  const to   = document.getElementById('toDate').value || '';
   if (!Number.isFinite(r) || r <= 0) {
     document.getElementById('doctor-root').innerHTML = `
       <div class="empty-state">
@@ -1015,6 +1432,16 @@ async function evaluate() {
     return;
   }
   localStorage.setItem(LS_R, String(r));
+  const acctRaw = document.getElementById('accountSize').value;
+  if (acctRaw) localStorage.setItem(LS_ACCOUNT, acctRaw); else localStorage.removeItem(LS_ACCOUNT);
+  localStorage.setItem(LS_MODE, mode);
+  const sd = document.getElementById('sessionDate').value;
+  if (sd) localStorage.setItem(LS_DATE, sd);
+
+  if (mode !== 'all') return evaluateSession(mode, r);
+
+  const from = document.getElementById('fromDate').value || '';
+  const to   = document.getElementById('toDate').value || '';
   if (from) localStorage.setItem(LS_FROM, from); else localStorage.removeItem(LS_FROM);
   if (to)   localStorage.setItem(LS_TO, to);     else localStorage.removeItem(LS_TO);
 
@@ -1067,6 +1494,52 @@ async function evaluate() {
 }
 
 // ---------- Init ----------
+// Trading dates (asc) for the day stepper; populated from /api/dates.
+let TRADING_DATES = [];
+
+const HERO_COPY = {
+  session: 'Review how well you traded a single day or week — give-back, discipline, and risk vs your own normal. Switch to All-time to grade your long-run edge.',
+  all: 'Objective evaluation of your long-run trading decisions, normalized into R-multiples. Grades the quality of decisions over time, not a single session.',
+};
+
+function currentMode() { return (document.querySelector('.mode-btn.active') || {}).dataset?.mode || 'day'; }
+
+function applyModeUI(mode) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  const session = mode !== 'all';
+  document.querySelectorAll('.session-only').forEach(e => { e.hidden = !session; });
+  document.querySelectorAll('.range-only').forEach(e => { e.hidden = session; });
+  document.getElementById('dateStepLabel').textContent = mode === 'week' ? 'Week' : 'Day';
+  document.getElementById('heroSub').textContent = session ? HERO_COPY.session : HERO_COPY.all;
+}
+
+// Step the session date. Day mode hops to the previous/next date that actually
+// has trades (skips weekends/gaps); week mode steps a calendar week.
+function stepSessionDate(dir) {
+  const el = document.getElementById('sessionDate');
+  const cur = el.value;
+  if (!cur) return;
+  if (currentMode() === 'week') {
+    const [y, m, d] = cur.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    dt.setUTCDate(dt.getUTCDate() + dir * 7);
+    el.value = dt.toISOString().slice(0, 10);
+  } else {
+    if (!TRADING_DATES.length) {
+      const [y, m, d] = cur.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      dt.setUTCDate(dt.getUTCDate() + dir);
+      el.value = dt.toISOString().slice(0, 10);
+    } else {
+      const next = dir < 0
+        ? [...TRADING_DATES].reverse().find(x => x < cur)
+        : TRADING_DATES.find(x => x > cur);
+      if (next) el.value = next; else return; // at the edge — don't move
+    }
+  }
+  evaluate();
+}
+
 function isoDaysAgo(n) {
   const d = new Date(); d.setUTCDate(d.getUTCDate() - n);
   return d.toISOString().slice(0, 10);
@@ -1086,25 +1559,51 @@ function markActivePreset(daysStr) {
   });
 }
 
-(function init() {
+(async function init() {
   const r = localStorage.getItem(LS_R);
   if (r) document.getElementById('rValue').value = r;
+  const acct = localStorage.getItem(LS_ACCOUNT);
+  if (acct) document.getElementById('accountSize').value = acct;
   const from = localStorage.getItem(LS_FROM);
   const to   = localStorage.getItem(LS_TO);
   if (from) document.getElementById('fromDate').value = from;
   if (to)   document.getElementById('toDate').value   = to;
-  // Clean up the v1-preview style key if it's still in localStorage.
   localStorage.removeItem('tl.doctor.style');
+
+  const mode = localStorage.getItem(LS_MODE) || 'day';
+  applyModeUI(mode);
+
+  // Load trading dates so the day stepper hops real sessions and we can default
+  // the date to the latest one with activity.
+  try {
+    const resp = await fetch('/api/dates');
+    const j = await resp.json();
+    TRADING_DATES = (j.dates || []).slice().sort(); // asc
+  } catch (_) { TRADING_DATES = []; }
+  const savedDate = localStorage.getItem(LS_DATE);
+  const latest = TRADING_DATES.length ? TRADING_DATES[TRADING_DATES.length - 1] : todayIso();
+  document.getElementById('sessionDate').value = savedDate || latest;
 
   document.getElementById('evaluate').addEventListener('click', evaluate);
   document.getElementById('rValue').addEventListener('keydown', (e) => { if (e.key === 'Enter') evaluate(); });
+  document.getElementById('accountSize').addEventListener('keydown', (e) => { if (e.key === 'Enter') evaluate(); });
+  document.getElementById('sessionDate').addEventListener('change', () => evaluate());
+  document.getElementById('datePrev').addEventListener('click', () => stepSessionDate(-1));
+  document.getElementById('dateNext').addEventListener('click', () => stepSessionDate(1));
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyModeUI(btn.dataset.mode);
+      if (document.getElementById('rValue').value) evaluate();
+    });
+  });
+
   document.querySelectorAll('.preset-chip').forEach(chip => {
     chip.addEventListener('click', () => {
       applyPreset(chip.dataset.days ? parseInt(chip.dataset.days, 10) : null);
-      if (r) evaluate();
+      if (document.getElementById('rValue').value) evaluate();
     });
   });
-  // Clear preset highlight if user types in date inputs manually.
   ['fromDate','toDate'].forEach(id =>
     document.getElementById(id).addEventListener('input', () => markActivePreset('__custom__'))
   );

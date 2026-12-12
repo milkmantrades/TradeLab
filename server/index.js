@@ -7,10 +7,12 @@ import helmet from 'helmet';
 import { db } from './db.js';
 import { enrichTrades } from './pnl.js';
 import { importCsv } from './csvImport.js';
-import { renderOverall, renderToday, renderCsv } from './template.js';
+import { renderOverall, renderToday, renderCsv, renderStrikes } from './template.js';
 import { buildChartPayload } from './chartData.js';
 import { settlementPrice } from './settlement.js';
 import { computeDoctor } from './doctor.js';
+import { computeSessionReview } from './sessionReview.js';
+import { buildStrikesPayload } from './strikes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -53,6 +55,7 @@ function html(res) {
 app.get('/',                  (req, res) => { html(res); res.send(renderOverall()); });
 app.get(/^\/csv\/?$/,         (req, res) => { html(res); res.send(renderCsv()); });
 app.get(/^\/today\/?$/,       (req, res) => { html(res); res.send(renderToday()); });
+app.get(/^\/strikes\/?$/,     (req, res) => { html(res); res.send(renderStrikes()); });
 app.get(['/manage', '/trades'], (req, res) => res.sendFile(path.join(__dirname, '..', 'public', 'manage.html')));
 app.get('/doctor',            (req, res) => res.sendFile(path.join(__dirname, '..', 'public', 'doctor.html')));
 
@@ -490,6 +493,36 @@ app.get('/api/doctor', (req, res) => {
   const trades = allEnrichedTrades();
   const result = computeDoctor(trades, { rValue, from, to });
   res.json(result);
+});
+
+// ---------- session review (single day / week execution quality) ----------
+app.get('/api/session', (req, res) => {
+  const rValue = parseFloat(req.query.r);
+  if (!Number.isFinite(rValue) || rValue < 1 || rValue > 100_000) {
+    return res.status(400).json({ error: 'r query param (typical $ risk per trade) must be between 1 and 100000' });
+  }
+  const scope = req.query.scope === 'week' ? 'week' : 'day';
+  const validDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  const date = validDate(req.query.date) ? req.query.date : null;
+  if (!date) return res.status(400).json({ error: 'date query param (YYYY-MM-DD) is required' });
+  let accountSize = parseFloat(req.query.account);
+  if (!Number.isFinite(accountSize) || accountSize <= 0) accountSize = null;
+  const trades = allEnrichedTrades();
+  const result = computeSessionReview(trades, { rValue, accountSize, scope, date });
+  res.json(result);
+});
+
+app.get('/api/metrics/strikes', async (req, res) => {
+  try {
+    const validDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+    const start = validDate(req.query.start) ? req.query.start : null;
+    const end   = validDate(req.query.end)   ? req.query.end   : null;
+    const payload = await buildStrikesPayload({ start, end });
+    res.set('Cache-Control', 'no-cache, max-age=0, must-revalidate');
+    res.json(payload);
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
 });
 
 app.get('/api/dates', (req, res) => {

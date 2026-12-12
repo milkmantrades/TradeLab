@@ -9,13 +9,13 @@
 *{box-sizing:border-box} html,body{margin:0;min-width:0;background:var(--bg);color:var(--text)} body{overflow-x:hidden;line-height:1.45;font-feature-settings:"tnum" 1,"ss01" 1;text-rendering:optimizeLegibility}
 .page{width:min(100%,1320px);margin:0 auto;padding:clamp(24px,4vw,64px);background:linear-gradient(180deg,#0b0c0f 0%,#08090b 42%,#07080a 100%)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:30px;padding-bottom:22px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--amber);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px}.title{font-size:clamp(42px,6vw,76px);line-height:.92;font-weight:760;letter-spacing:-.055em;margin-top:10px}.sub{max-width:860px;font-size:clamp(15px,1.45vw,19px);color:var(--muted);font-weight:520;margin-top:14px}.badge{border:1px solid var(--line);border-radius:999px;padding:11px 16px;background:#111317;color:var(--soft);font-size:13px;font-weight:750;white-space:nowrap}
-.filterbar{position:sticky;top:0;z-index:30;margin:0 0 26px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:rgba(12,13,16,.90);backdrop-filter:blur(16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 34px rgba(0,0,0,.25)}.pill{border:1px solid var(--line);border-radius:999px;background:#13151a;color:var(--soft);min-height:40px;padding:10px 14px;font-weight:700;font-size:13px}.pill.action{cursor:pointer}.pill.action:hover{border-color:#5b6473;background:#1b1f27;color:#fff}.status{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}.card,.panel{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.metric{padding:20px}.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-weight:800}.val{font-size:clamp(18px,1.65vw,26px);font-weight:760;letter-spacing:-.045em;margin-top:10px;line-height:1.05;white-space:nowrap;overflow:visible;word-break:normal;overflow-wrap:normal;font-variant-numeric:tabular-nums}.note{font-size:12px;color:var(--muted);font-weight:560;margin-top:8px;line-height:1.4}.good{color:var(--green)}.bad{color:var(--red)}.amber{color:var(--amber)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.panel{padding:24px;position:relative;min-width:0}.panel h2{margin:0;font-size:clamp(20px,2vw,28px);font-weight:720;letter-spacing:-.035em}.hint{font-size:13px;color:var(--muted);font-weight:520;margin:8px 0 16px;line-height:1.5;max-width:90%}.wide{grid-column:1/-1}.svg{width:100%;height:auto;display:block;touch-action:none}.expand{position:absolute;right:18px;top:18px;border:1px solid var(--line);background:#121419;color:var(--soft);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:760;cursor:pointer}.expand:hover{border-color:#606a78;color:#fff}.panel:hover{border-color:rgba(255,255,255,.20)}
+.filterbar{position:sticky;top:0;z-index:30;margin:0 0 26px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:rgba(12,13,16,.90);backdrop-filter:blur(16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 34px rgba(0,0,0,.25)}.pill{border:1px solid var(--line);border-radius:999px;background:#13151a;color:var(--soft);min-height:40px;padding:10px 14px;font-weight:700;font-size:13px}.curveTip{pointer-events:none}.curveTipBox{filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}.pill.action{cursor:pointer}.pill.action:hover{border-color:#5b6473;background:#1b1f27;color:#fff}.status{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}.card,.panel{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.metric{padding:20px}.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-weight:800}.val{font-size:clamp(18px,1.65vw,26px);font-weight:760;letter-spacing:-.045em;margin-top:10px;line-height:1.05;white-space:nowrap;overflow:visible;word-break:normal;overflow-wrap:normal;font-variant-numeric:tabular-nums}.note{font-size:12px;color:var(--muted);font-weight:560;margin-top:8px;line-height:1.4}.good{color:var(--green)}.bad{color:var(--red)}.amber{color:var(--amber)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.panel{padding:24px;position:relative;min-width:0}.panel h2{margin:0;font-size:clamp(20px,2vw,28px);font-weight:720;letter-spacing:-.035em}.hint{font-size:13px;color:var(--muted);font-weight:520;margin:8px 0 16px;line-height:1.5;max-width:90%}.wide{grid-column:1/-1}.svg{width:100%;height:auto;display:block;touch-action:none}.expand{position:absolute;right:18px;top:18px;border:1px solid var(--line);background:#121419;color:var(--soft);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:760;cursor:pointer;transition:transform .14s cubic-bezier(.2,0,0,1),border-color .15s,color .15s,background .15s}.expand:hover{border-color:#606a78;color:#fff}.expand:active{transform:scale(.96)}.expand.expand-curve{padding:9px 13px;min-height:40px}#curvePanel h2{padding-right:152px}.panel:hover{border-color:rgba(255,255,255,.20)}
 .calgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.dow{font-size:11px;color:var(--muted);font-weight:800;text-align:center;letter-spacing:.14em;text-transform:uppercase}.day{border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:12px;min-height:88px;cursor:pointer;transition:.15s transform,.15s border-color;display:flex;flex-direction:column;justify-content:space-between}.day:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.38)}.day.selected{outline:2px solid #fff;box-shadow:0 0 0 5px rgba(255,209,102,.20)}.day b{font-size:14px}.day span{font-size:16px;font-weight:760}.day em{font-style:normal;font-size:11px;color:rgba(255,255,255,.75);font-weight:650}.day.empty{background:#111317;color:#696b70;cursor:default}.day.empty:hover{transform:none}
 .scatter-wrap{position:relative}.selectionBox{position:absolute;border:1.5px solid #fff;background:rgba(102,163,255,.16);pointer-events:none;display:none}.xToggle{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:999px;padding:3px;background:#101217;margin-top:8px}.xTab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:800;letter-spacing:.02em;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:30px}.xTab.active{background:#ffd166;color:#08090b}.xTab:not(.active):hover{color:var(--soft)}.selectActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}.selectActions .pill{min-height:38px;padding:8px 12px}.small{font-size:12px;color:var(--muted);font-weight:620}.scenarioBox{margin-top:14px;padding:14px 16px;border:1px solid rgba(255,209,102,.35);border-radius:16px;background:rgba(255,209,102,.07);color:var(--soft);font-size:13px;font-weight:560;line-height:1.5}.scenarioBox b{color:var(--amber)}.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px;font-weight:650}.sw{width:18px;height:10px;border-radius:99px;display:inline-block}.sw.g{background:var(--green)}.sw.r{background:var(--red)}
-table{width:100%;border-collapse:separate;border-spacing:0 10px;font-size:14px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:0 10px;font-weight:800}td{background:#13151a;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 10px;font-weight:620}td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}.ticks{display:flex;gap:4px;flex-wrap:wrap}.tick{width:9px;height:28px;border-radius:6px}.tick.w{background:var(--green)}.tick.l{background:var(--red)}.tick.excluded{opacity:.18}.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.hour{border:1px solid var(--line);border-radius:15px;padding:13px;text-align:center;background:#13151a}.hour b,.hour span{display:block}.hour b{font-size:13px}.hour span{font-size:12px;color:var(--muted);font-weight:620;margin-top:5px}.modal{position:fixed;inset:0;background:rgba(4,5,7,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalCard{width:min(96vw,1320px);max-height:92vh;overflow:auto;background:#111317;border:1px solid #3a404b;border-radius:26px;padding:26px}.close{float:right;border:1px solid var(--line);background:#15171b;color:var(--soft);border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}.foot{color:var(--muted);font-size:13px;font-weight:520;line-height:1.55;margin:24px 2px 0}
+table{width:100%;border-collapse:separate;border-spacing:0 10px;font-size:14px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:0 10px;font-weight:800}td{background:#13151a;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 10px;font-weight:620}td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}.ticks{display:flex;gap:4px;flex-wrap:wrap}.tick{width:9px;height:28px;border-radius:6px}.tick.w{background:var(--green)}.tick.l{background:var(--red)}.tick.excluded{opacity:.18}.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.hour{border:1px solid var(--line);border-radius:15px;padding:13px;text-align:center;background:#13151a}.hour b,.hour span{display:block}.hour b{font-size:13px}.hour span{font-size:12px;color:var(--muted);font-weight:620;margin-top:5px}.modal{position:fixed;inset:0;background:rgba(4,5,7,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalCard{width:min(96vw,1320px);max-height:92vh;overflow:auto;background:#111317;border:1px solid #3a404b;border-radius:26px;padding:26px}.modalCard.curveModalCard{width:min(96vw,1400px);max-height:92vh;padding:18px 18px 14px;display:flex;flex-direction:column}.curveModalBody{margin-top:8px;display:flex;justify-content:center;align-items:flex-start}.curveModalBody .svg{width:auto;max-width:100%;height:min(60vh,560px)}.close{float:right;border:1px solid var(--line);background:#15171b;color:var(--soft);border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}.foot{color:var(--muted);font-size:13px;font-weight:520;line-height:1.55;margin:24px 2px 0}
 @media (max-width:1050px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.status{margin-left:0;width:100%}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.hint{max-width:100%}}
-@media (max-width:620px){.page{padding:18px;overflow:hidden}.cards{grid-template-columns:1fr;gap:11px}.metric,.panel{padding:16px;border-radius:16px}.val{font-size:clamp(18px,5vw,22px);letter-spacing:-.055em;white-space:normal}.filterbar{border-radius:16px}.pill{font-size:12px;min-height:38px}.calgrid{gap:7px}.day{padding:9px;min-height:78px;border-radius:13px}.day span{font-size:12px}.day em{font-size:10px}.title{font-size:clamp(34px,12vw,48px);letter-spacing:-.045em;overflow-wrap:anywhere}.sub,.hint{overflow-wrap:anywhere}.expand{display:none}.panel h2{padding-right:0}.badge:not(a){display:none}a.badge{padding:8px 12px;font-size:12px;margin-left:6px!important}table{font-size:12px}.hide-mobile{display:none}.hero{grid-template-columns:1fr;gap:14px}}
+@media (max-width:620px){.page{padding:18px;overflow:hidden}.cards{grid-template-columns:1fr;gap:11px}.metric,.panel{padding:16px;border-radius:16px}.val{font-size:clamp(18px,5vw,22px);letter-spacing:-.055em;white-space:normal}.filterbar{border-radius:16px}.pill{font-size:12px;min-height:38px}.calgrid{gap:7px}.day{padding:9px;min-height:78px;border-radius:13px}.day span{font-size:12px}.day em{font-size:10px}.title{font-size:clamp(34px,12vw,48px);letter-spacing:-.045em;overflow-wrap:anywhere}.sub,.hint{overflow-wrap:anywhere}.expand{display:none}.expand.expand-curve{display:inline-flex;align-items:center;justify-content:center;right:12px;top:12px;padding:8px 10px;font-size:11px}.panel h2{padding-right:0}#curvePanel h2{padding-right:118px}.modalCard.curveModalCard{width:min(96vw,1280px);padding:16px 16px 12px}.curveModalBody .svg{height:min(52vh,380px)}.badge:not(a){display:none}a.badge{padding:8px 12px;font-size:12px;margin-left:6px!important}table{font-size:12px}.hide-mobile{display:none}.hero{grid-template-columns:1fr;gap:14px}}
 
 
 .tradeTableWrap{overflow-x:auto;margin-top:6px;padding-bottom:4px}.tradeTable{min-width:1180px}.tradeTable td{vertical-align:top}.tradeId{font-weight:850;letter-spacing:-.02em}.typePill{display:inline-flex;margin-top:6px;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:850;background:#0f1116}.typePill.call{color:#66a3ff}.typePill.put{color:#ffd166}.contractCell{max-width:260px;line-height:1.35}.fillLadder{display:grid;gap:5px;min-width:190px}.fillLadder span{display:flex;justify-content:space-between;gap:10px;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:5px 8px;background:#101216;font-size:12px;line-height:1.25}.fillLadder b.buy{color:var(--green)}.fillLadder b.sell{color:var(--red)}.fillLadder em{font-style:normal;color:var(--muted);white-space:nowrap}.chartLink{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(102,163,255,.45);border-radius:999px;background:rgba(102,163,255,.10);color:#cfe1ff;text-decoration:none;font-size:12px;font-weight:850;padding:7px 10px;white-space:nowrap}.chartLink:hover{border-color:#9dc2ff;background:rgba(102,163,255,.18);color:#fff}.muted{color:var(--muted);font-weight:560}.nowrap{white-space:nowrap}
@@ -28,6 +28,8 @@ table{width:100%;border-collapse:separate;border-spacing:0 10px;font-size:14px}t
     <nav class="hero-nav" aria-label="Sections">
       <a href="/" class="hero-nav-link">Overall</a>
       <a href="/today" class="hero-nav-link active">Daily</a>
+      <a href="/?range=thisweek" class="hero-nav-link">This Week</a>
+      <a href="/strikes?start=2026-05-11&end=2026-05-11" class="hero-nav-link">Strikes</a>
       <a href="/trades" class="hero-nav-link">Manage</a>
       <a href="/doctor" class="hero-nav-link">Doctor</a>
     </nav>
@@ -38,17 +40,17 @@ table{width:100%;border-collapse:separate;border-spacing:0 10px;font-size:14px}t
     <button class="pill action" id="resetAll">Reset all</button>
     
     <span class="pill" id="scatterPill">Scatter: none</span>
-    <div class="xToggle" id="sessToggle" role="tablist" title="Filter by entry time vs RTH 8:30-15:00 CT"><button class="xTab" data-session="all" role="tab">All</button><button class="xTab active" data-session="rth" role="tab">RTH</button><button class="xTab" data-session="eth" role="tab">ETH</button></div>
+    <div class="xToggle" id="sessToggle" role="tablist" title="Filter by entry time vs RTH 8:30-15:00 CT"><button class="xTab active" data-session="all" role="tab">All</button><button class="xTab" data-session="rth" role="tab">RTH</button><button class="xTab" data-session="eth" role="tab">ETH</button></div>
     <span class="status" id="filterStatus"></span>
   </div>
   <div class="cards" id="cards"></div>
   <div class="grid" id="grid" data-dashboard-version="may11-0930-closed1-screenshot" data-chart-base="/charts/spx-trade/?date=2026-05-11&interval=1m&v=20260511-spx-dynamic1">
-    <section class="panel" id="curvePanel" data-card-id="curvePanel"><button class="expand">Expand</button><h2>Cumulative PnL curve</h2><div class="hint">Realized PnL across the trading day in 10-minute exit buckets. The X-axis flexes to span only the active trading window for the current filtered set.</div><div id="curve"></div></section>
+    <section class="panel" id="curvePanel" data-card-id="curvePanel"><button class="expand expand-curve" type="button">Expand chart</button><h2>Cumulative PnL curve</h2><div class="hint" style="display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:none"><span style="flex:1;min-width:0">Realized PnL across the trading day in 10-minute exit buckets. Use ± to zoom the Y axis (or drag the left edge).</span><span class="curveZoomCtrls" style="display:inline-flex;gap:6px;flex-shrink:0"><button type="button" id="curveZoomOut" class="pill action" title="Zoom Y axis out" style="min-height:30px;padding:4px 10px;font-size:14px;line-height:1">−</button><button type="button" id="curveZoomReset" class="pill action" title="Reset Y axis zoom" style="min-height:30px;padding:4px 10px;font-size:11px;line-height:1">Fit</button><button type="button" id="curveZoomIn" class="pill action" title="Zoom Y axis in" style="min-height:30px;padding:4px 10px;font-size:14px;line-height:1">+</button></span></div><div id="curve"></div></section>
     <section class="panel" id="payoffPanel" data-card-id="payoffPanel"><button class="expand">Expand</button><h2>Payoff waterfall</h2><div class="hint">Average gross win contribution - average gross loss contribution - average fee per round trip = average net trade.</div><div id="payoff"></div><div class="small">Fee is broker drag averaged across round-trip trades. Win/loss bars are frequency-weighted gross PnL contributions so the waterfall ties exactly to Avg Trade.</div></section>
     <section class="panel" id="distPanel" data-card-id="distPanel"><button class="expand">Expand</button><h2>Return distribution</h2><div class="hint">Trade-level return percent for the current filtered set.</div><div id="hist"></div></section>
     <section class="panel" id="sessionPanel" data-card-id="sessionPanel"><button class="expand">Expand</button><h2>Session profit factor</h2><div class="hint">Entry-time buckets in Central Time (RTH 8:30-15:00 CT). PF = sum winning net PnL / abs(sum losing net PnL).</div><div id="sessions"></div></section>
     <section class="panel" id="hourPanel" data-card-id="hourPanel"><button class="expand">Expand</button><h2>Entry-hour heat strip</h2><div class="hint">Hour of first fill in Central Time. Green = positive net PnL, red = negative net PnL.</div><div class="legend"><span class="sw g"></span>positive net PnL <span class="sw r"></span>negative net PnL</div><div id="hours"></div></section>
-    <section class="panel wide" id="scatterPanel" data-card-id="scatterPanel"><button class="expand">Expand</button><h2>Return scatter</h2><div class="xToggle" role="tablist"><button class="xTab active" data-x="duration" role="tab">Duration</button><button class="xTab" data-x="time" role="tab">Time of day</button><button class="xTab" id="bubbleToggle" type="button" title="Size dots by P&amp;L $" style="margin-left:8px; border:1px solid var(--line); padding:6px 12px;">Bubbles</button></div><div class="hint">Drag the amber loss line. Box-select dots to include/exclude or model selected losers as if they stopped at the line. Switch the X axis between hold duration and entry time of day; selection and threshold carry across views.</div><div class="scatter-wrap"><div id="scatter"></div><div class="selectionBox" id="selectionBox"></div></div><div class="selectActions"><button class="pill action" id="includeSelection">Include selected</button><button class="pill action" id="excludeSelection">Exclude selected</button><button class="pill action" id="moveBelowLine">Move below line to line</button><button class="pill action" id="clearScenario">Clear scenario</button><span class="small" id="selectionCount">No dots selected</span></div><div class="scenarioBox" id="scenarioPanel">Drag the amber line to test max-loss rules. Then move selected dots below the line to that level.</div></section>
+    <section class="panel wide" id="scatterPanel" data-card-id="scatterPanel"><button class="expand">Expand</button><h2>Return scatter</h2><div class="xToggle" role="tablist"><button class="xTab active" data-x="duration" role="tab">Duration</button><button class="xTab" data-x="time" role="tab">Time of day</button><button class="xTab" id="bubbleToggle" type="button" title="Size dots by P&amp;L $" style="margin-left:8px; border:1px solid var(--line); padding:6px 12px;">Bubbles</button></div><div class="hint">Drag the amber loss line or the green max-profit line. Box-select dots to include/exclude, or model selected losers/winners as if they stopped at the matching line. Switch the X axis between hold duration and entry time of day; selection and thresholds carry across views.</div><div class="scatter-wrap"><div id="scatter"></div><div class="selectionBox" id="selectionBox"></div></div><div class="selectActions"><button class="pill action" id="includeSelection">Include selected</button><button class="pill action" id="excludeSelection">Exclude selected</button><button class="pill action" id="moveBelowLine">Move below loss line to line</button><button class="pill action" id="moveAboveLine">Move above profit line to line</button><button class="pill action" id="clearScenario">Clear scenario</button><span class="small" id="selectionCount">No dots selected</span></div><div class="scenarioBox" id="scenarioPanel">Drag the amber line to model max-loss stops; drag the green line to model max-profit take-profits. Then move selected dots to the matching line.</div></section>
     <section class="panel wide" id="streakPanel" data-card-id="streakPanel"><button class="expand">Expand</button><h2>Trade streak strip</h2><div class="hint">Each tick is one flat-to-flat round trip in exit order. Dimmed ticks are currently filtered out.</div><div id="streak"></div></section>
     <section class="panel wide" id="tradeTablePanel" data-card-id="tradeTablePanel"><h2>Individual round trips</h2><div class="hint">One row per flat-to-flat round trip. A round trip can include multiple buys and sells; the executions column shows the fill ladder.</div><div id="tradeTable"></div></section>
   </div>
@@ -63,8 +65,9 @@ let scatterMode = 'none';
 let scatterIds = new Set();
 let pendingSelection = new Set();
 let scatterXMode = 'duration';
-let sessionMode = 'rth';
+let sessionMode = 'all';
 let thresholdPct = -51;
+let maxProfitPct = 51;
 let scenarioActive = false;
 let scenarioIds = new Set();
 const $ = id => document.getElementById(id);
@@ -110,7 +113,8 @@ function etMinutes(s){const m=String(s||'').match(/T?(\d{2}):(\d{2})/); if(!m) r
 function inSession(t){ if(sessionMode==='all') return true; const m=etMinutes(t.entry_dt); if(!Number.isFinite(m)) return false; const rth=m>=510 && m<=900; return sessionMode==='rth' ? rth : !rth; }
 function axisBaseTrades(){return trades.filter(t => inSession(t) && (selectedDays.size===0 || selectedDays.has(t.exit_date)));}
 function currentBaseTrades(){return axisBaseTrades().filter(t => scatterMode==='none' || (scatterMode==='include' ? scatterIds.has(t.id) : !scatterIds.has(t.id)));}
-function adjustedTrade(t){ if(!(scenarioActive && scenarioIds.has(t.id) && t.pnl_pct < thresholdPct)) return t; const net = t.entry_gross_cost * thresholdPct / 100; return {...t, net_pnl: net, gross_pnl: net - t.costs, pnl_pct: thresholdPct, scenario_moved: true}; }
+function scenarioCapPct(t){ if(!(scenarioActive && scenarioIds.has(t.id))) return null; if(t.pnl_pct < thresholdPct) return thresholdPct; if(t.pnl_pct > maxProfitPct) return maxProfitPct; return null; }
+function adjustedTrade(t){ const cap=scenarioCapPct(t); if(cap==null) return t; const net = t.entry_gross_cost * cap / 100; return {...t, net_pnl: net, gross_pnl: net - t.costs, pnl_pct: cap, scenario_moved: true}; }
 function applyScenario(items){ return items.map(adjustedTrade); }
 function summarize(items){const n=items.length, wins=items.filter(t=>t.net_pnl>1e-9), losses=items.filter(t=>t.net_pnl<-1e-9); const net=items.reduce((a,t)=>a+t.net_pnl,0), gross=items.reduce((a,t)=>a+t.gross_pnl,0), cost=items.reduce((a,t)=>a+t.entry_gross_cost,0); const winSum=wins.reduce((a,t)=>a+t.net_pnl,0), lossSum=losses.reduce((a,t)=>a+t.net_pnl,0); const arr=items.map(t=>t.net_pnl).sort((a,b)=>a-b); const med=n?(arr[Math.floor((n-1)/2)]+arr[Math.ceil((n-1)/2)])/2:0; let run=0,peak=0,maxDD=0; items.slice().sort((a,b)=>toMs(a.exit_dt)-toMs(b.exit_dt)||a.seq-b.seq).forEach(t=>{run+=t.net_pnl; peak=Math.max(peak,run); maxDD=Math.min(maxDD,run-peak);}); return {n,wins:wins.length,losses:losses.length,wr:n?wins.length/n*100:0,net,gross,pct:cost?net/cost*100:0,pf:lossSum?winSum/Math.abs(lossSum):null,avg:n?net/n:0,med,avgw:wins.length?winSum/wins.length:0,avgl:losses.length?lossSum/losses.length:0,fees:items.reduce((a,t)=>a+(t.fee_drag||0),0),avgFee:n?items.reduce((a,t)=>a+(t.fee_drag||0),0)/n:0,maxDD};}
 function card(label,val,klass,note){return `<div class="card metric"><div class="label">${label}</div><div class="val ${klass||''}">${val}</div><div class="note">${note||''}</div></div>`}
@@ -118,13 +122,19 @@ function svgWrap(w,h,body){return `<svg viewBox="0 0 ${w} ${h}" class="svg" role
 function tradingDayKey(ms){return new Date(ms).toISOString().slice(0,10);}
 function rthHourStartMs(day,hour){return new Date(`${day}T${String(hour).padStart(2,'0')}:00:00`).getTime();}
 
-function intradayCurvePoints(effectiveItems){
+function intradayCurveDomain(effectiveItems){
   const sorted=effectiveItems.slice().sort((a,b)=>toMs(a.exit_dt)-toMs(b.exit_dt)||a.seq-b.seq);
-  if(!sorted.length) return [];
+  if(!sorted.length) return null;
   const firstEntry=Math.min(...sorted.map(t=>toMs(t.entry_dt)));
   const lastExit=Math.max(...sorted.map(t=>toMs(t.exit_dt)));
   const STEP=10*60*1000;
-  const start=Math.floor(firstEntry/STEP)*STEP, end=Math.ceil(lastExit/STEP)*STEP;
+  return { start:Math.floor(firstEntry/STEP)*STEP, end:Math.ceil(lastExit/STEP)*STEP, step:STEP };
+}
+function intradayCurvePoints(effectiveItems, domain){
+  const activeDomain = domain || intradayCurveDomain(effectiveItems);
+  if(!activeDomain) return [];
+  const { start, end, step: STEP } = activeDomain;
+  const sorted=effectiveItems.slice().sort((a,b)=>toMs(a.exit_dt)-toMs(b.exit_dt)||a.seq-b.seq);
   const buckets=new Map();
   sorted.forEach(t=>{const k=Math.floor(toMs(t.exit_dt)/STEP)*STEP; buckets.set(k,(buckets.get(k)||0)+t.net_pnl);});
   let cum=0, pts=[];
@@ -149,19 +159,216 @@ function buildCalendarHtml(items, mode){
 function wireDayClicks(rootId){document.querySelectorAll('#'+rootId+' .day[data-date]').forEach(el=>el.onclick=()=>{const d=el.dataset.date; selectedDays.has(d)?selectedDays.delete(d):selectedDays.add(d); render();});}
 function renderCalendar(items){if(!$('calendar')) return; $('calendar').innerHTML=buildCalendarHtml(items,'net'); wireDayClicks('calendar');}
 function renderPctCalendar(items){if(!$('pctCalendar')) return; $('pctCalendar').innerHTML=buildCalendarHtml(items,'pct'); wireDayClicks('pctCalendar');}
-function renderCurve(items){
-  const w=760,h=350,left=62,right=724,top=24,bottom=282; const pts=intradayCurvePoints(items);
-  if(!pts.length){$('curve').innerHTML=svgWrap(w,h,'<text x="380" y="170" fill="#9d9a91" text-anchor="middle" font-size="14" font-weight="750">No trades in selected time range</text>'); return;}
-  const xMin=0, xMax=Math.max(1,pts.length-1), span=xMax-xMin;
-  const ys=[0,...pts.map(p=>p.y)], ymin=Math.min(0,...ys), ymax=Math.max(0,...ys), pad=(ymax-ymin)*.14||100, lo=ymin-pad, hi=ymax+pad;
+let lastCurveItems = [];
+function curveAxisStep(maxAbs){
+  const steps = [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
+  for (const step of steps) {
+    const limit = Math.ceil(maxAbs / step) * step;
+    if (((limit / step) * 2) + 1 <= 13) return step;
+  }
+  return 100000;
+}
+function curveTickStepForSpan(span){
+  const steps = [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
+  for (const step of steps) {
+    if (span / step <= 9) return step;
+  }
+  return 100000;
+}
+let curveYScale = 1;
+let curveAxisDrag = null;
+const CURVE_Y_SCALE_MIN = 0.35;
+const CURVE_Y_SCALE_MAX = 5;
+function curveClamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+function curveAxisLimit(value){
+  const safe = Math.max(500, value);
+  const step = curveAxisStep(safe);
+  return Math.max(step, Math.ceil(safe / step) * step);
+}
+function curveAxisTicks(lo, hi, step){
+  const ticks = [];
+  for (let v = lo; v <= hi + step * 0.5; v += step) ticks.push(Math.abs(v) < 1e-6 ? 0 : v);
+  return ticks;
+}
+function curveAxisRange(pts){
+  if(!pts.length) return { lo:-500, hi:500, ticks:[-500,0,500] };
+  const ys = pts.map(p => p.y);
+  const rawLo = Math.min(0, ...ys);
+  const rawHi = Math.max(0, ...ys);
+  const span = Math.max(500, rawHi - rawLo);
+  const padBase = Math.max(70, span * 0.08);
+  const posVisible = rawHi > 0 ? rawHi + padBase * curveYScale : 0;
+  const negVisible = rawLo < 0 ? Math.abs(rawLo) + padBase * curveYScale : 0;
+  let lo = rawLo < 0 ? -negVisible : 0;
+  let hi = rawHi > 0 ? posVisible : 0;
+  const step = curveTickStepForSpan(Math.max(500, hi - lo));
+  lo = rawLo < 0 ? Math.floor(lo / step) * step : 0;
+  hi = rawHi > 0 ? Math.ceil(hi / step) * step : 0;
+  if (rawLo >= 0) lo = 0;
+  if (rawHi <= 0) hi = 0;
+  return { lo, hi, ticks:curveAxisTicks(lo, hi, step) };
+}
+function curveSeparatedLabelYs(a, b, minGap, minY, maxY){
+  let y1 = curveClamp(a, minY, maxY);
+  let y2 = curveClamp(b, minY, maxY);
+  if(Math.abs(y1 - y2) >= minGap) return [y1, y2];
+  const firstAbove = y1 <= y2;
+  const mid = (y1 + y2) / 2;
+  y1 = mid + (firstAbove ? -minGap / 2 : minGap / 2);
+  y2 = mid + (firstAbove ? minGap / 2 : -minGap / 2);
+  if(y1 < minY){ const shift = minY - y1; y1 += shift; y2 += shift; }
+  if(y2 < minY){ const shift = minY - y2; y1 += shift; y2 += shift; }
+  if(y1 > maxY){ const shift = y1 - maxY; y1 -= shift; y2 -= shift; }
+  if(y2 > maxY){ const shift = y2 - maxY; y1 -= shift; y2 -= shift; }
+  return [curveClamp(y1, minY, maxY), curveClamp(y2, minY, maxY)];
+}
+function rerenderCurveOnly(){
+  if(!lastCurveItems.length && !$('curveModalChart')) return;
+  const baselineCurve = axisBaseTrades();
+  const overlayScatterCurve = curveOverlayActive();
+  renderCurve(lastCurveItems, { baselineItems: baselineCurve, showOriginalOverlay: overlayScatterCurve });
+  if($('curveModalChart')) renderCurve(lastCurveItems, { targetId:'curveModalChart', expanded:true, baselineItems: baselineCurve, showOriginalOverlay: overlayScatterCurve });
+}
+function stopCurveAxisDrag(){
+  if(!curveAxisDrag) return;
+  curveAxisDrag = null;
+  document.removeEventListener('pointermove', onCurveAxisDragMove);
+  document.removeEventListener('pointerup', stopCurveAxisDrag);
+  document.removeEventListener('pointercancel', stopCurveAxisDrag);
+  document.body.style.cursor = '';
+  document.body.style.userSelect = '';
+  if(Math.abs(curveYScale - 1) < 0.03){
+    curveYScale = 1;
+    rerenderCurveOnly();
+  }
+}
+function onCurveAxisDragMove(e){
+  if(!curveAxisDrag) return;
+  const next = curveClamp(curveAxisDrag.startScale * Math.exp((e.clientY - curveAxisDrag.startY) / 140), CURVE_Y_SCALE_MIN, CURVE_Y_SCALE_MAX);
+  if(Math.abs(next - curveYScale) < 0.01) return;
+  curveYScale = next;
+  rerenderCurveOnly();
+}
+function startCurveAxisDrag(e){
+  if(e.pointerType === 'touch') return;
+  curveAxisDrag = { startY: e.clientY, startScale: curveYScale };
+  document.addEventListener('pointermove', onCurveAxisDragMove);
+  document.addEventListener('pointerup', stopCurveAxisDrag);
+  document.addEventListener('pointercancel', stopCurveAxisDrag);
+  document.body.style.cursor = 'ns-resize';
+  document.body.style.userSelect = 'none';
+  e.preventDefault();
+}
+function resetCurveAxisScale(){
+  if(curveYScale === 1) return;
+  curveYScale = 1;
+  rerenderCurveOnly();
+}
+function stepCurveZoom(factor){
+  const next = curveClamp(curveYScale * factor, CURVE_Y_SCALE_MIN, CURVE_Y_SCALE_MAX);
+  if(Math.abs(next - curveYScale) < 0.001) return;
+  curveYScale = next;
+  rerenderCurveOnly();
+}
+function curveOverlayActive(){return scatterMode!=='none' || scenarioActive;}
+function openCurveModal(){
+  const modal = $('modal');
+  const card = modal && modal.querySelector('.modalCard');
+  if (!modal || !card) return;
+  card.classList.add('curveModalCard');
+  $('modalContent').innerHTML = '<h2 style="margin:0">Cumulative PnL curve</h2><div class="hint" style="margin:10px 0 0">Expanded view of the current trading day.</div><div class="curveModalBody" id="curveModalChart"></div>';
+  modal.classList.add('open');
+  renderCurve(lastCurveItems, { targetId: 'curveModalChart', expanded: true, baselineItems: axisBaseTrades(), showOriginalOverlay: curveOverlayActive() });
+}
+function closeModal(){
+  const modal = $('modal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  const card = modal.querySelector('.modalCard');
+  if (card) card.classList.remove('curveModalCard');
+}
+function renderCurve(items, opts={}){
+  const targetId = opts.targetId || 'curve';
+  const mount = $(targetId);
+  if (!mount) return;
+  if (targetId === 'curve') lastCurveItems = items.slice();
+  const baselineItems = opts.baselineItems || items;
+  const showOriginalOverlay = !!(opts.showOriginalOverlay && baselineItems.length);
+  const expanded = !!opts.expanded;
+  const isMobile = (typeof window!=='undefined') && window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
+  const w=expanded?(isMobile?860:1100):760;
+  const h=expanded?(isMobile?680:520):(isMobile?720:390);
+  const left=expanded?92:72;
+  const annotationWidth=showOriginalOverlay?(expanded?220:184):(expanded?136:118);
+  const right=w-annotationWidth;
+  const top=26;
+  const bottom=h-(expanded?92:82);
+  const domain = intradayCurveDomain(baselineItems);
+  const labelY=bottom+30, subtitleY=h-20, midY=Math.round(h/2), pts=intradayCurvePoints(items, domain), originalPts=showOriginalOverlay?intradayCurvePoints(baselineItems, domain):null;
+  if(!pts.length && !originalPts?.length){mount.innerHTML=svgWrap(w,h,'<text x="380" y="'+midY+'" fill="#9d9a91" text-anchor="middle" font-size="16" font-weight="750">No trades in selected time range</text>'); return;}
+  const axisPts = originalPts || pts;
+  const adjustedPts = pts.length ? pts : [];
+  const xMin=0, xMax=Math.max(1,axisPts.length-1), span=xMax-xMin;
+  const { lo, hi, ticks } = curveAxisRange([...(originalPts||[]), ...pts]);
   const X=x=>left+(x-xMin)/span*(right-left), Y=y=>top+(hi-y)/(hi-lo)*(bottom-top);
-  const path=pts.map((p,i)=>(i?'L':'M')+X(p.x).toFixed(1)+','+Y(p.y).toFixed(1)).join(' '); const zero=Y(0);
-  let body=`<line x1="${left}" y1="${zero}" x2="${right}" y2="${zero}" stroke="#3b414d"/><path d="${path}" fill="none" stroke="#30d158" stroke-width="3.5" stroke-linecap="round"/>`;
-  const tickEvery=Math.max(1,Math.ceil(pts.length/7));
-  pts.forEach((p,i)=>{if(i%tickEvery===0 || i===pts.length-1){const x=X(p.x); const lab=cstTimeLabelFromMs(p.labelMs); body+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="#252a33"/><text x="${x}" y="307" fill="#9d9a91" font-size="11" text-anchor="middle">${lab}</text>`;}});
-  [lo,0,hi].forEach(v=>{const y=Y(v); body+=`<text x="${left-9}" y="${y+4}" fill="#9d9a91" font-size="11" text-anchor="end">${money(v)}</text>`});
-  body+=`<text x="${w/2}" y="333" fill="#9d9a91" font-size="12" font-weight="650" text-anchor="middle">10-minute CT exit buckets - first entry through last exit only - ${items.length} trade(s)</text><text x="18" y="166" fill="#9d9a91" font-size="12" font-weight="650" transform="rotate(-90 18 166)" text-anchor="middle">Cumulative PnL in selected range</text>`;
-  $('curve').innerHTML=svgWrap(w,h,body);
+  const path=adjustedPts.map((p,i)=>(i?'L':'M')+X(p.x).toFixed(1)+','+Y(p.y).toFixed(1)).join(' ');
+  const originalPath=originalPts ? originalPts.map((p,i)=>(i?'L':'M')+X(p.x).toFixed(1)+','+Y(p.y).toFixed(1)).join(' ') : '';
+  const zero=Y(0);
+  const clipSeed = targetId.replace(/[^a-z0-9]/ig,'_');
+  const clipAboveId = `curveClipAbove_${clipSeed}`;
+  const clipBelowId = `curveClipBelow_${clipSeed}`;
+  const arrowId = `curveArrow_${clipSeed}`;
+  const lineWidth = expanded?4.5:4;
+  const fadedLineWidth = expanded?3.5:3.1;
+  const seriesMarkup = (pathData, opacity, width) => `<path d="${pathData}" fill="none" stroke="#30d158" stroke-width="${width}" stroke-linecap="round" clip-path="url(#${clipAboveId})" opacity="${opacity}"/><path d="${pathData}" fill="none" stroke="#ff453a" stroke-width="${width}" stroke-linecap="round" clip-path="url(#${clipBelowId})" opacity="${opacity}"/>`;
+  const gripX = Math.max(14, left - 38);
+  let body=`<g opacity=".56" pointer-events="none"><line x1="${gripX}" y1="${midY-14}" x2="${gripX+16}" y2="${midY-14}" stroke="#8f8a80" stroke-width="1.5" stroke-linecap="round"/><line x1="${gripX}" y1="${midY}" x2="${gripX+16}" y2="${midY}" stroke="#8f8a80" stroke-width="1.5" stroke-linecap="round"/><line x1="${gripX}" y1="${midY+14}" x2="${gripX+16}" y2="${midY+14}" stroke="#8f8a80" stroke-width="1.5" stroke-linecap="round"/></g><rect x="0" y="${top}" width="${Math.max(18,left-16)}" height="${bottom-top}" fill="rgba(255,255,255,0.001)" data-curve-axis-drag="1" style="cursor:ns-resize"><title>Drag to zoom the Y-axis. Double-click to reset.</title></rect>`;
+  ticks.forEach(v=>{const y=Y(v); const isZero=v===0; body+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="${isZero?'#ffffff':'#252a33'}" stroke-width="${isZero?2:1}" opacity="${isZero?'.82':'1'}"/><text x="${left-10}" y="${y+4}" fill="${isZero?'#f4f1ea':'#b8b2a7'}" font-size="${expanded?13.5:12.5}" font-weight="${isZero?820:700}" text-anchor="end">${money(v)}</text>`;});
+  const tickEvery=Math.max(1,Math.ceil(axisPts.length/(expanded?9:7)));
+  axisPts.forEach((p,i)=>{if(i%tickEvery===0 || i===axisPts.length-1){const x=X(p.x); body+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="#252a33"/><text x="${x}" y="${labelY}" fill="#b8b2a7" font-size="${expanded?13.25:12.25}" font-weight="700" text-anchor="middle">${cstTimeLabelFromMs(p.labelMs)}</text>`;}});
+  body+=`<defs><clipPath id="${clipAboveId}"><rect x="${left}" y="${top}" width="${right-left}" height="${Math.max(0,zero-top).toFixed(1)}"/></clipPath><clipPath id="${clipBelowId}"><rect x="${left}" y="${zero.toFixed(1)}" width="${right-left}" height="${Math.max(0,bottom-zero).toFixed(1)}"/></clipPath><marker id="${arrowId}" markerWidth="6" markerHeight="6" refX="4.8" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f4f1ea"/></marker></defs>`;
+  if (originalPath) body += seriesMarkup(originalPath, '.24', fadedLineWidth);
+  if (path) body += seriesMarkup(path, '1', lineWidth);
+  const last = adjustedPts[adjustedPts.length-1] || null;
+  const endX = last ? X(last.x) : null, endY = last ? Y(last.y) : null, endColor = last ? (last.y >= 0 ? '#30d158' : '#ff453a') : null;
+  const originalLast = originalPts ? originalPts[originalPts.length-1] : null;
+  const originalEndY = originalLast ? Y(originalLast.y) : null;
+  const originalColor = originalLast ? (originalLast.y >= 0 ? '#30d158' : '#ff453a') : null;
+  const hoverId = `curveHover_${targetId.replace(/[^a-z0-9]/ig,'_')}`;
+  const pillHeight = expanded?28:26;
+  const pillRadius = expanded?14:13;
+  const pillWidth = annotationWidth - (expanded?26:20);
+  const pillLeft = right + (expanded?14:10);
+  const pillCenterX = pillLeft + pillWidth/2;
+  const leaderX = pillLeft - 8;
+  const labelMinY = top + pillHeight/2 + 6;
+  const labelMaxY = bottom - pillHeight/2 - 6;
+  if (originalLast) body += `<circle cx="${right}" cy="${originalEndY}" r="${expanded?5:4.5}" fill="${originalColor}" opacity=".52" stroke="#f4f1ea" stroke-width="1.6"/>`;
+  if (last) body += `<circle cx="${endX}" cy="${endY}" r="${expanded?5.5:5}" fill="${endColor}" stroke="#08090b" stroke-width="2.5"/>`;
+  if (originalLast && last) {
+    const originalText = `Original ${money(originalLast.y,2)}`;
+    const adjustedText = `Adjusted ${money(last.y,2)}`;
+    const [originalLabelY, adjustedLabelY] = curveSeparatedLabelYs(originalEndY, endY, pillHeight + 10, labelMinY, labelMaxY);
+    const arrowX = pillLeft - 18;
+    body += `<line x1="${right+6}" y1="${originalEndY}" x2="${leaderX}" y2="${originalLabelY}" stroke="${originalColor}" stroke-width="1.6" opacity=".55"/><line x1="${right+6}" y1="${endY}" x2="${leaderX}" y2="${adjustedLabelY}" stroke="${endColor}" stroke-width="1.8" opacity=".88"/><line x1="${arrowX}" y1="${originalLabelY}" x2="${arrowX}" y2="${adjustedLabelY}" stroke="#f4f1ea" stroke-width="1.7" marker-end="url(#${arrowId})" opacity=".92"/><g class="curveTipBox"><rect x="${pillLeft}" y="${(originalLabelY-pillHeight/2).toFixed(1)}" width="${pillWidth}" height="${pillHeight}" rx="${pillRadius}" fill="#111318" stroke="${originalColor}" stroke-width="1.1"/><text x="${pillCenterX}" y="${(originalLabelY+(expanded?4.75:4.25)).toFixed(1)}" fill="${originalColor}" font-size="${expanded?12.6:11.7}" font-weight="860" text-anchor="middle">${originalText}</text></g><g class="curveTipBox"><rect x="${pillLeft}" y="${(adjustedLabelY-pillHeight/2).toFixed(1)}" width="${pillWidth}" height="${pillHeight}" rx="${pillRadius}" fill="#111318" stroke="${endColor}" stroke-width="1.1"/><text x="${pillCenterX}" y="${(adjustedLabelY+(expanded?4.75:4.25)).toFixed(1)}" fill="${endColor}" font-size="${expanded?12.6:11.7}" font-weight="900" text-anchor="middle">${adjustedText}</text></g>`;
+  } else if (last) {
+    const endLabel = money(last.y,2);
+    const labelCenterY = curveClamp(endY, labelMinY, labelMaxY);
+    body += `<line x1="${right+6}" y1="${endY}" x2="${leaderX}" y2="${labelCenterY}" stroke="${endColor}" stroke-width="1.8" opacity=".9"/><g class="curveTipBox"><rect x="${pillLeft}" y="${(labelCenterY-pillHeight/2).toFixed(1)}" width="${pillWidth}" height="${pillHeight}" rx="${pillRadius}" fill="#111318" stroke="${endColor}" stroke-width="1.2"/><text x="${pillCenterX}" y="${(labelCenterY+(expanded?4.75:4.25)).toFixed(1)}" fill="${endColor}" font-size="${expanded?13.2:12.4}" font-weight="900" text-anchor="middle">${endLabel}</text></g>`;
+  }
+  body+=`<text x="${w/2}" y="${subtitleY}" fill="#b8b2a7" font-size="${expanded?13.75:13.25}" font-weight="700" text-anchor="middle">Time</text><text x="20" y="${midY}" fill="#b8b2a7" font-size="${expanded?13.75:13.25}" font-weight="700" transform="rotate(-90 20 ${midY})" text-anchor="middle">Cumulative PnL - Day</text><g id="${hoverId}" class="curveTip" style="display:none"></g>`;
+  mount.innerHTML=svgWrap(w,h,body);
+  const svg=mount.querySelector('svg'), hover=document.getElementById(hoverId);
+  const dragZone = mount.querySelector('[data-curve-axis-drag="1"]');
+  if(dragZone){
+    dragZone.onpointerdown = startCurveAxisDrag;
+    dragZone.ondblclick = e => { e.preventDefault(); resetCurveAxisScale(); };
+  }
+  if(hover){
+    const hoverPts=adjustedPts.length?adjustedPts:axisPts;
+    svg.onpointermove=e=>{const r=svg.getBoundingClientRect(), local=(e.clientX-r.left)*w/r.width, targetX=(Math.max(left,Math.min(right,local))-left)/(right-left)*span; let best=hoverPts[0]; for(const p of hoverPts){if(Math.abs(p.x-targetX)<Math.abs(best.x-targetX)) best=p;} const hx=X(best.x), hy=Y(best.y); const label=`${cstTimeLabelFromMs(best.labelMs)} • bucket ${money(best.delta,2)} • cumulative ${money(best.y,2)}`; const tx=Math.min(Math.max(hx,220),w-220); hover.style.display='block'; hover.innerHTML=`<line x1="${hx}" y1="${top}" x2="${hx}" y2="${bottom}" stroke="#ffd166" stroke-width="2"/><circle cx="${hx}" cy="${hy}" r="5" fill="#ffd166" stroke="#08090b" stroke-width="2"/><g class="curveTipBox"><rect x="${tx-205}" y="${top+8}" width="410" height="44" rx="12" fill="#111318" stroke="#ffd166"/><text x="${tx}" y="${top+35}" fill="#f4f1ea" font-size="${expanded?13.5:12.75}" font-weight="850" text-anchor="middle">${label}</text></g>`;};
+    svg.onpointerleave=()=>{hover.style.display='none'};
+  }
 }
 function renderPayoff(items){const s=summarize(items), n=s.n||1; const grossWin=items.filter(t=>t.gross_pnl>0).reduce((a,t)=>a+t.gross_pnl,0)/n; const grossLoss=items.filter(t=>t.gross_pnl<0).reduce((a,t)=>a+t.gross_pnl,0)/n; const fee=s.avgFee; const avg=s.avg; const steps=[['Win contrib.',grossWin],['Loss contrib.',grossLoss],['Avg fees',fee],['Avg trade',avg]]; const w=760,h=320,left=54,bw=120,gap=54; const vals=[0,grossWin,grossWin+grossLoss,grossWin+grossLoss+fee,avg]; const lo=Math.min(0,...vals), hi=Math.max(0,...vals), pad=(hi-lo)*.22||1; const Y=y=>42+(hi+pad-y)/(hi-lo+pad*2)*(h-96); let prev=0, body=`<line x1="36" y1="${Y(0)}" x2="724" y2="${Y(0)}" stroke="#3b414d"/>`; steps.forEach((st,i)=>{const [lab,v]=st, isTotal=i===3, start=isTotal?0:prev, end=isTotal?v:prev+v, y=Math.min(Y(start),Y(end)), ht=Math.max(3,Math.abs(Y(start)-Y(end))), x=left+i*(bw+gap), col=v>=0?'#30d158':'#ff453a'; body+=`<rect x="${x}" y="${y}" width="${bw}" height="${ht}" rx="8" fill="${col}" opacity=".9"/><text x="${x+bw/2}" y="${h-36}" text-anchor="middle" fill="#d8d2c5" font-size="13" font-weight="700">${lab}</text><text x="${x+bw/2}" y="${v>=0?y-8:y+ht+18}" text-anchor="middle" fill="${col}" font-size="13" font-weight="800">${money(v,2)}</text>`; if(!isTotal){prev=end; const nx=left+(i+1)*(bw+gap); body+=`<line x1="${x+bw}" y1="${Y(end)}" x2="${nx}" y2="${Y(end)}" stroke="#66a3ff" stroke-dasharray="4 4" opacity=".5"/>`;}}); $('payoff').innerHTML=svgWrap(w,h,body);}
 function renderHist(items){const vals=items.map(t=>t.pnl_pct), w=760,h=300,bins=16; if(!vals.length){$('hist').innerHTML=svgWrap(w,h,'');return} const mn=Math.min(...vals), mx=Math.max(...vals), span=mx-mn||1, counts=Array(bins).fill(0); vals.forEach(v=>counts[Math.min(bins-1,Math.floor((v-mn)/span*bins))]++); const m=Math.max(...counts,1), bw=(w-68)/bins; let body=''; counts.forEach((c,i)=>{const mid=mn+(i+.5)*span/bins, x=42+i*bw, bh=(h-58)*c/m, y=h-34-bh, col=mid>=0?'#30d158':'#ff453a'; body+=`<rect x="${x}" y="${y}" width="${bw-4}" height="${bh}" rx="5" fill="${col}" opacity=".88"/><text x="${x+bw/2}" y="${h-12}" fill="#9d9a91" font-size="10" text-anchor="middle">${mid.toFixed(0)}%</text>`;}); const zx=42+(0-mn)/span*(w-68); body+=`<line x1="${zx}" y1="20" x2="${zx}" y2="${h-34}" stroke="#f4f1ea" opacity=".35"/>`; $('hist').innerHTML=svgWrap(w,h,body);}
@@ -170,12 +377,12 @@ function durationLabel(t){const raw=Number(t.hold_seconds || t.holding_seconds |
 function fillLadderHtml(t){const ladder=Array.isArray(t.execution_ladder)?t.execution_ladder:[]; if(!ladder.length)return '<span class="muted">No fill ladder</span>'; return '<div class="fillLadder">'+ladder.map(f=>{const side=String(f.side||'').toUpperCase(); const sideCls=side==='BUY'?'buy':'sell'; const qty=Math.abs(Number(f.qty||0)); return `<span><b class="${sideCls}">${esc(side)} ${qty}</b><em>@ ${Number(f.price).toFixed(2)} · ${cstTimeLabel(f.dt||t.entry_dt)}</em></span>`.replace(`${qty}`, String(qty).replace(/\.0$/,''));}).join('')+'</div>';}
 function renderTradeTable(items){if(!$('tradeTable'))return; const sorted=items.slice().sort((a,b)=>toMs(a.entry_dt)-toMs(b.entry_dt)||a.seq-b.seq); if(!sorted.length){$('tradeTable').innerHTML='<div class="small">No round trips in the current filtered set.</div>'; return;} let html='<div class="tradeTableWrap"><table class="tradeTable"><thead><tr><th>Trade</th><th>Contract</th><th>Executions</th><th>Entry → Exit</th><th>Result</th><th>Chart</th><th>Hold</th></tr></thead><tbody>'; sorted.forEach(t=>{const right=String(t.right||'').toUpperCase()==='P'?'put':'call'; const rightLabel=right==='put'?'Put':'Call'; const href=chartBase ? `${chartBase}${chartBase.includes('?')?'&':'?'}trade=${encodeURIComponent(t.id)}` : ''; html+=`<tr><td><div class="tradeId">${esc(t.id)}</div><span class="typePill ${right}">${rightLabel}</span></td><td class="contractCell">${esc(t.symbol)}</td><td>${fillLadderHtml(t)}</td><td class="nowrap"><b>${Number(t.entry_price).toFixed(2)} → ${Number(t.exit_price).toFixed(2)}</b><br><span class="muted">${fmtDT(t.entry_dt)} → ${fmtDT(t.exit_dt)}</span></td><td><b class="${cls(t.net_pnl)}">${money(t.net_pnl,2)}</b><br><span class="muted">${pct(t.pnl_pct)} net return</span></td><td>${href?`<a class="chartLink" href="${href}">Open chart</a>`:'<span class="muted">n/a</span>'}</td><td class="nowrap">${durationLabel(t)}<br><span class="muted">Qty ${Math.abs(Number(t.quantity||0))}</span></td></tr>`;}); html+='</tbody></table></div>'; $('tradeTable').innerHTML=html;}
 function renderStreak(){const base=currentBaseTrades(); $('streak').innerHTML='<div class="ticks">'+trades.map(t=>`<span class="tick ${t.net_pnl>0?'w':'l'} ${base.includes(t)?'':'excluded'}"></span>`).join('')+'</div>';}
-function renderScenario(base, effective){const universe=axisBaseTrades(); const baseline=summarize(universe); const adjusted=summarize(effective); const moved=effective.filter(t=>t.scenario_moved); const excluded=universe.length-base.length; const eligible=base.filter(t=>t.pnl_pct < thresholdPct); if(scenarioActive){const filterPart=excluded>0?`${excluded} trade(s) filtered out + `:''; $('scenarioPanel').innerHTML=`<b>Scenario active:</b> ${filterPart}${moved.length} trade(s) moved up to ${pct(thresholdPct)}. Adjusted PnL ${money(adjusted.net,2)} vs baseline ${money(baseline.net,2)}. Impact: <b class="${cls(adjusted.net-baseline.net)}">${money(adjusted.net-baseline.net,2)}</b>. PF ${baseline.pf?baseline.pf.toFixed(2):'n/a'} → ${adjusted.pf?adjusted.pf.toFixed(2):'n/a'}.`; } else {$('scenarioPanel').innerHTML=`Loss line: <b>${pct(thresholdPct)}</b>. ${eligible.length} visible trade(s) are below the line. Box-select dots, then click <b>Move below line to line</b> to model better stops.`;}}
+function renderScenario(base, effective){const universe=axisBaseTrades(); const baseline=summarize(universe); const adjusted=summarize(effective); const moved=effective.filter(t=>t.scenario_moved); const excluded=universe.length-base.length; const belowLoss=base.filter(t=>t.pnl_pct < thresholdPct); const aboveProfit=base.filter(t=>t.pnl_pct > maxProfitPct); if(scenarioActive){const filterPart=excluded>0?`${excluded} trade(s) filtered out + `:''; $('scenarioPanel').innerHTML=`<b>Scenario active:</b> ${filterPart}${moved.length} trade(s) capped at the loss/profit lines. Adjusted PnL ${money(adjusted.net,2)} vs baseline ${money(baseline.net,2)}. Impact: <b class="${cls(adjusted.net-baseline.net)}">${money(adjusted.net-baseline.net,2)}</b>. PF ${baseline.pf?baseline.pf.toFixed(2):'n/a'} → ${adjusted.pf?adjusted.pf.toFixed(2):'n/a'}.`; } else {$('scenarioPanel').innerHTML=`Loss line: <b>${pct(thresholdPct)}</b> (${belowLoss.length} below) · Profit line: <b style="color:#30d158">${pct(maxProfitPct)}</b> (${aboveProfit.length} above). Box-select dots, then click a <b>Move … to line</b> action to model better stops or take-profits.`;}}
 
 function computeScatterRange(baseItems){
-  const vals=baseItems.map(t=>{const moved=scenarioActive && scenarioIds.has(t.id) && t.pnl_pct < thresholdPct; return moved?thresholdPct:t.pnl_pct;});
+  const vals=baseItems.map(t=>{const cap=scenarioCapPct(t); return cap!=null?cap:t.pnl_pct;});
   let dMin=vals.length?Math.min(...vals):-50, dMax=vals.length?Math.max(...vals):50;
-  dMin=Math.min(dMin,thresholdPct,0); dMax=Math.max(dMax,thresholdPct,0);
+  dMin=Math.min(dMin,thresholdPct,0); dMax=Math.max(dMax,thresholdPct,maxProfitPct,0);
   const range=Math.max(20,dMax-dMin), pad=range*.18;
   let lo=Math.floor((dMin-pad)/10)*10, hi=Math.ceil((dMax+pad)/10)*10;
   if(hi-lo<30){const mid=(hi+lo)/2; lo=mid-15; hi=mid+15;}
@@ -207,22 +414,25 @@ function renderScatter(baseItems){
   let body=`<text x="${w/2}" y="432" fill="#9d9a91" font-size="12" font-weight="650" text-anchor="middle">${xLabel}</text><text x="17" y="209" fill="#9d9a91" font-size="12" font-weight="650" transform="rotate(-90 17 209)" text-anchor="middle">Trade return %</text>`;
   body+=axisBody;
   yTicks.forEach(y=>{body+=`<line x1="${left}" y1="${Y(y)}" x2="${right}" y2="${Y(y)}" stroke="#2a2e36"/><text x="${left-8}" y="${Y(y)+4}" fill="#9d9a91" font-size="11" text-anchor="end">${Math.round(y)}%</text>`;});
-  const ty=Y(thresholdPct);
-  body+=`<line class="thresholdLine" x1="${left}" y1="${ty}" x2="${right}" y2="${ty}" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="8 6" style="cursor:crosshair;pointer-events:none"/><rect class="thresholdHandle" x="${right-118}" y="${ty-18}" width="112" height="34" rx="17" fill="#ffd166" stroke="#08090b" stroke-width="1.5" style="cursor:ns-resize;pointer-events:all"/><text class="thresholdLabel" x="${right-62}" y="${ty+4}" fill="#08090b" font-size="12" font-weight="900" text-anchor="middle" style="pointer-events:none">↕ ${pct(thresholdPct)}</text>`;
-  trades.forEach(t=>{const xRaw=xValueOf(t); if(!Number.isFinite(xRaw)) return; const active=baseItems.includes(t), moved=scenarioActive && scenarioIds.has(t.id) && t.pnl_pct < thresholdPct, yVal=moved?thresholdPct:t.pnl_pct, selected=pendingSelection.has(t.id) || (scatterMode!=='none' && scatterIds.has(t.id)) || moved, col=moved?'#ffd166':(t.net_pnl>=0?'#30d158':'#ff453a'), r=(window.tlBubbles?(2+Math.min(28,Math.sqrt(Math.abs(t.net_pnl||0))*1.8)):(4+Math.min(6,Math.sqrt(Math.max(t.entry_gross_cost,0))/20))), edge=xClampedOf(xRaw); const xTip = scatterXMode==='time' ? `entry ${cstTimeLabel(t.entry_dt)}` : `${Math.round(t.duration_min||0)}m`; body+=`<circle class="dot" data-id="${t.id}" data-active="${active?1:0}" cx="${X(xRaw)}" cy="${Y(Math.max(yLo,Math.min(yHi,yVal)))}" r="${selected?r+2:r}" fill="${selected?'#fff':col}" stroke="${edge?'#f4f1ea':(moved?'#ffd166':'none')}" stroke-width="${edge||moved?1.5:0}" opacity="${active?'.86':'.09'}"><title>${t.symbol} ${fmtDT(t.entry_time)} to ${fmtDT(t.exit_time)} | ${money(t.net_pnl,2)} | ${pct(t.pnl_pct)} | ${xTip}${moved?' moved to '+pct(thresholdPct):''}${edge?' | edge-clamped':''}</title></circle>`;});
+  const ty=Y(thresholdPct), tyMax=Y(maxProfitPct);
+  body+=`<line class="thresholdLine" x1="${left}" y1="${ty}" x2="${right}" y2="${ty}" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="8 6" style="cursor:crosshair;pointer-events:none"/><rect class="thresholdHandle" data-line="loss" x="${right-118}" y="${ty-18}" width="112" height="34" rx="17" fill="#ffd166" stroke="#08090b" stroke-width="1.5" style="cursor:ns-resize;pointer-events:all"/><text class="thresholdLabel" x="${right-62}" y="${ty+4}" fill="#08090b" font-size="12" font-weight="900" text-anchor="middle" style="pointer-events:none">↕ ${pct(thresholdPct)}</text>`;
+  body+=`<line class="thresholdLine" x1="${left}" y1="${tyMax}" x2="${right}" y2="${tyMax}" stroke="#30d158" stroke-width="2.5" stroke-dasharray="8 6" style="cursor:crosshair;pointer-events:none"/><rect class="thresholdHandle" data-line="profit" x="${right-118}" y="${tyMax-18}" width="112" height="34" rx="17" fill="#30d158" stroke="#08090b" stroke-width="1.5" style="cursor:ns-resize;pointer-events:all"/><text class="thresholdLabel" x="${right-62}" y="${tyMax+4}" fill="#08090b" font-size="12" font-weight="900" text-anchor="middle" style="pointer-events:none">↕ ${pct(maxProfitPct)}</text>`;
+  trades.forEach(t=>{const xRaw=xValueOf(t); if(!Number.isFinite(xRaw)) return; const active=baseItems.includes(t), cap=scenarioCapPct(t), moved=cap!=null, yVal=moved?cap:t.pnl_pct, selected=pendingSelection.has(t.id) || (scatterMode!=='none' && scatterIds.has(t.id)) || moved, movedColor=cap===maxProfitPct?'#30d158':'#ffd166', col=moved?movedColor:(t.net_pnl>=0?'#30d158':'#ff453a'), r=(window.tlBubbles?(2+Math.min(28,Math.sqrt(Math.abs(t.net_pnl||0))*1.8)):(4+Math.min(6,Math.sqrt(Math.max(t.entry_gross_cost,0))/20))), edge=xClampedOf(xRaw); const xTip = scatterXMode==='time' ? `entry ${cstTimeLabel(t.entry_dt)}` : `${Math.round(t.duration_min||0)}m`; body+=`<circle class="dot" data-id="${t.id}" data-active="${active?1:0}" cx="${X(xRaw)}" cy="${Y(Math.max(yLo,Math.min(yHi,yVal)))}" r="${selected?r+2:r}" fill="${selected?'#fff':col}" stroke="${edge?'#f4f1ea':(moved?movedColor:'none')}" stroke-width="${edge||moved?1.5:0}" opacity="${active?'.86':'.09'}"><title>${t.symbol} ${fmtDT(t.entry_time)} to ${fmtDT(t.exit_time)} | ${money(t.net_pnl,2)} | ${pct(t.pnl_pct)} | ${xTip}${moved?' moved to '+pct(cap):''}${edge?' | edge-clamped':''}</title></circle>`;});
   $('scatter').innerHTML=svgWrap(w,h,body);
   wireScatterBox({top,bottom,Y,pctFromY,h});
 }
 function wireScatterBox(scale){
   const wrap=document.querySelector('.scatter-wrap'), svg=$('scatter').querySelector('svg'), box=$('selectionBox');
   svg.style.touchAction='none';
-  let start=null, draggingLine=false, rafPending=false;
+  let start=null, draggingLine=null, rafPending=false;
   function scheduleRender(){ if(rafPending) return; rafPending=true; requestAnimationFrame(()=>{ rafPending=false; render(); }); }
   function onMove(e){
     const r=wrap.getBoundingClientRect();
     if(draggingLine){
       const localY=(e.clientY-r.top)*330/r.height;
-      thresholdPct=Math.max(-110,Math.min(120,Math.round(scale.pctFromY(localY))));
+      const v=Math.max(-110,Math.min(120,Math.round(scale.pctFromY(localY))));
+      if(draggingLine==='profit') maxProfitPct=Math.max(thresholdPct+2, v);
+      else thresholdPct=Math.min(maxProfitPct-2, v);
       scheduleRender();
       return;
     }
@@ -234,7 +444,7 @@ function wireScatterBox(scale){
     document.removeEventListener('pointermove', onMove);
     document.removeEventListener('pointerup', onUp);
     document.removeEventListener('pointercancel', onUp);
-    if(draggingLine){ draggingLine=false; render(); return; }
+    if(draggingLine){ draggingLine=null; render(); return; }
     if(!start) return;
     const br=box.getBoundingClientRect();
     pendingSelection.clear();
@@ -251,14 +461,17 @@ function wireScatterBox(scale){
   svg.onpointerdown=e=>{
     const r=wrap.getBoundingClientRect(),
           sx=r.width/760,
-          sy=scale.Y(thresholdPct)*r.height/(scale.h||440);
+          sy=scale.Y(thresholdPct)*r.height/(scale.h||440),
+          syP=scale.Y(maxProfitPct)*r.height/(scale.h||440);
     const x=e.clientX-r.left, y=e.clientY-r.top;
     const hx1=(730-126)*sx, hx2=(730+2)*sx;
-    const onHandle=x>=hx1&&x<=hx2&&Math.abs(y-sy)<28;
+    const onLoss=x>=hx1&&x<=hx2&&Math.abs(y-sy)<28;
+    const onProfit=x>=hx1&&x<=hx2&&Math.abs(y-syP)<28;
     document.addEventListener('pointermove', onMove);
     document.addEventListener('pointerup', onUp);
     document.addEventListener('pointercancel', onUp);
-    if(onHandle){ draggingLine=true; e.preventDefault(); return; }
+    if(onProfit){ draggingLine='profit'; e.preventDefault(); return; }
+    if(onLoss){ draggingLine='loss'; e.preventDefault(); return; }
     start={x,y};
     box.style.display='block';
     box.style.left=start.x+'px';
@@ -282,18 +495,22 @@ function computeTimeRange(baseItems){
   for(let v=start; v<=hi; v+=step) ticks.push(v);
   return {lo,hi,ticks};
 }
-function render(){const base=currentBaseTrades(); const effective=applyScenario(base); renderCards(effective); if($('calendar')) renderCalendar(effective); if($('pctCalendar')) renderPctCalendar(effective); renderScatter(base); renderCurve(effective); renderPayoff(effective); renderHist(effective); renderTables(effective); renderTradeTable(base); renderStreak(); renderScenario(base,effective); updatePills(base);}
+function render(){const base=currentBaseTrades(); const effective=applyScenario(base); const baselineCurve=axisBaseTrades(); const overlayScatterCurve=curveOverlayActive(); renderCards(effective); if($('calendar')) renderCalendar(effective); if($('pctCalendar')) renderPctCalendar(effective); renderScatter(base); renderCurve(effective,{baselineItems:baselineCurve,showOriginalOverlay:overlayScatterCurve}); if($('curveModalChart')) renderCurve(effective,{targetId:'curveModalChart',expanded:true,baselineItems:baselineCurve,showOriginalOverlay:overlayScatterCurve}); renderPayoff(effective); renderHist(effective); renderTables(effective); renderTradeTable(base); renderStreak(); renderScenario(base,effective); updatePills(base);}
 $('includeSelection').onclick=()=>{if(!pendingSelection.size)return; scatterIds=new Set(pendingSelection); scatterMode='include'; pendingSelection.clear(); $('selectionCount').textContent='Active include filter applied'; render();};
 $('excludeSelection').onclick=()=>{if(!pendingSelection.size)return; scatterIds=new Set(pendingSelection); scatterMode='exclude'; pendingSelection.clear(); $('selectionCount').textContent='Active exclude filter applied'; render();};
-$('moveBelowLine').onclick=()=>{const base=currentBaseTrades(); const candidateIds=pendingSelection.size?pendingSelection:new Set(base.map(t=>t.id)); scenarioIds=new Set([...candidateIds].filter(id=>{const t=trades.find(x=>x.id===id); return t && base.includes(t) && t.pnl_pct < thresholdPct;})); scenarioActive=scenarioIds.size>0; pendingSelection.clear(); $('selectionCount').textContent=scenarioActive?`Scenario moved ${scenarioIds.size} dots`:'No selected/visible dots below line'; render();};
+$('moveBelowLine').onclick=()=>{const base=currentBaseTrades(); const candidateIds=pendingSelection.size?pendingSelection:new Set(base.map(t=>t.id)); const next=new Set([...candidateIds].filter(id=>{const t=trades.find(x=>x.id===id); return t && base.includes(t) && t.pnl_pct < thresholdPct;})); next.forEach(id=>scenarioIds.add(id)); scenarioActive=scenarioIds.size>0; pendingSelection.clear(); $('selectionCount').textContent=scenarioActive?`Scenario moved ${scenarioIds.size} dots`:'No selected/visible dots below loss line'; render();};
+$('moveAboveLine').onclick=()=>{const base=currentBaseTrades(); const candidateIds=pendingSelection.size?pendingSelection:new Set(base.map(t=>t.id)); const next=new Set([...candidateIds].filter(id=>{const t=trades.find(x=>x.id===id); return t && base.includes(t) && t.pnl_pct > maxProfitPct;})); next.forEach(id=>scenarioIds.add(id)); scenarioActive=scenarioIds.size>0; pendingSelection.clear(); $('selectionCount').textContent=scenarioActive?`Scenario moved ${scenarioIds.size} dots`:'No selected/visible dots above profit line'; render();};
 $('clearScenario').onclick=()=>{scenarioActive=false; scenarioIds.clear(); pendingSelection.clear(); scatterMode='none'; scatterIds.clear(); $('selectionCount').textContent='No dots selected'; render();};
 $('clearSelection').onclick=()=>{scatterMode='none'; scatterIds.clear(); pendingSelection.clear(); $('selectionCount').textContent='No dots selected'; render();};
 document.querySelectorAll('#scatterPanel .xTab').forEach(btn=>btn.onclick=()=>{scatterXMode=btn.dataset.x; document.querySelectorAll('#scatterPanel .xTab').forEach(b=>b.classList.toggle('active', b.dataset.x===scatterXMode)); render();});
 document.querySelectorAll('#sessToggle .xTab').forEach(btn=>btn.onclick=()=>{sessionMode=btn.dataset.session; document.querySelectorAll('#sessToggle .xTab').forEach(b=>b.classList.toggle('active', b.dataset.session===sessionMode)); render();});
-$('resetAll').onclick=()=>{selectedDays.clear(); scatterMode='none'; scatterIds.clear(); pendingSelection.clear(); scatterXMode='duration'; document.querySelectorAll('#scatterPanel .xTab').forEach(b=>b.classList.toggle('active', b.dataset.x==='duration')); sessionMode='rth'; document.querySelectorAll('#sessToggle .xTab').forEach(b=>b.classList.toggle('active', b.dataset.session==='rth')); scenarioActive=false; scenarioIds.clear(); thresholdPct=-51; $('selectionCount').textContent='No dots selected'; render();};
-document.querySelectorAll('.expand').forEach(btn=>btn.onclick=()=>{const panel=btn.closest('.panel'); $('modalContent').innerHTML='<h2>'+panel.querySelector('h2').textContent+'</h2><div class="hint">Expanded read-only view. Use controls on the main chart to filter.</div>'+panel.innerHTML.replace(/<button class="expand">Expand<\/button>/,''); $('modalContent').querySelectorAll('[id]').forEach(el=>el.removeAttribute('id')); $('modalContent').querySelectorAll('button').forEach(el=>el.remove()); $('modal').classList.add('open');});
-$('closeModal').onclick=()=> $('modal').classList.remove('open');
-$('modal').onclick=e=>{if(e.target.id==='modal') $('modal').classList.remove('open');};
+$('resetAll').onclick=()=>{selectedDays.clear(); scatterMode='none'; scatterIds.clear(); pendingSelection.clear(); scatterXMode='duration'; document.querySelectorAll('#scatterPanel .xTab').forEach(b=>b.classList.toggle('active', b.dataset.x==='duration')); sessionMode='all'; document.querySelectorAll('#sessToggle .xTab').forEach(b=>b.classList.toggle('active', b.dataset.session==='all')); scenarioActive=false; scenarioIds.clear(); thresholdPct=-51; maxProfitPct=51; curveYScale=1; $('selectionCount').textContent='No dots selected'; render();};
+if($('curveZoomIn')) $('curveZoomIn').onclick = () => stepCurveZoom(1/1.4);
+if($('curveZoomOut')) $('curveZoomOut').onclick = () => stepCurveZoom(1.4);
+if($('curveZoomReset')) $('curveZoomReset').onclick = () => resetCurveAxisScale();
+document.querySelectorAll('.expand').forEach(btn=>btn.onclick=()=>{const panel=btn.closest('.panel'); if(panel && panel.id==='curvePanel'){openCurveModal(); return;} $('modalContent').innerHTML='<h2>'+panel.querySelector('h2').textContent+'</h2><div class="hint">Expanded read-only view. Use controls on the main chart to filter.</div>'+panel.innerHTML.replace(/<button class="expand">Expand<\/button>/,''); $('modalContent').querySelectorAll('[id]').forEach(el=>el.removeAttribute('id')); $('modalContent').querySelectorAll('button').forEach(el=>el.remove()); $('modal').classList.add('open');});
+$('closeModal').onclick=closeModal;
+$('modal').onclick=e=>{if(e.target.id==='modal') closeModal();};
 // ----- Perf: memoize tz parses + rAF-debounce render (see / dashboard for rationale) -----
 // Note: today's dashboard uses localHM/localMinutes (not cstHM/cstMinutes).
 (function(){
@@ -317,5 +534,5 @@ render();
 })();
 
 </script>
-<script src="/assets/cards.js?v=carousel7" defer></script>
+<script src="/assets/cards.js?v=carousel12" defer></script>
 </body></html>

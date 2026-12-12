@@ -34,6 +34,13 @@ export function renderCsv() {
   return inject(readHtml('csv/index.html'), legacyTrades());
 }
 
+// Strikes dashboard: no trade-data injection (the page calls the JSON API
+// itself), but we still serve it through this module so the file lives next
+// to the other dashboards and benefits from the same HTML mtime cache.
+export function renderStrikes() {
+  return readHtml('strikes/index.html');
+}
+
 // /today gets only the latest day's trades, and we patch the hardcoded date
 // references so the page reflects the most recent session in the DB.
 export function renderToday() {

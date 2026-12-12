@@ -42,6 +42,20 @@ function isoDateInET(epochSec) {
 }
 function round4(n) { return n == null ? null : Math.round(n * 1e4) / 1e4; }
 
+// Stored trade/execution datetimes are Central wall-clock strings ("2026-09-11 09:16:00").
+// Convert to epoch seconds by solving for the America/Chicago offset at that instant (DST-safe).
+function wallClockToEpoch(dtStr, tz = 'America/Chicago') {
+  if (!dtStr) return NaN;
+  const naive = Date.parse(dtStr.replace(' ', 'T') + 'Z');
+  if (Number.isNaN(naive)) return NaN;
+  let guess = naive;
+  for (let i = 0; i < 2; i++) {
+    const asWall = Date.parse(fmtTZ(new Date(guess), tz).replace(' ', 'T') + 'Z');
+    guess += naive - asWall;
+  }
+  return Math.floor(guess / 1000);
+}
+
 async function massiveGet(urlPath) {
   if (!MASSIVE_KEY) throw new Error('MASSIVE_API_KEY not set');
   const url = `${MASSIVE_BASE}${urlPath}${urlPath.includes('?') ? '&' : '?'}apiKey=${MASSIVE_KEY}`;
@@ -86,7 +100,7 @@ async function fetchDailyHistory(dateISO, lookbackDays = 90) {
   return fetchAggregates(SYMBOL, 1, 'day', from, dateISO);
 }
 
-async function getCandles(dateISO) {
+export async function getCandles(dateISO) {
   const cachePath = path.join(CACHE_DIR, `SPX_${dateISO}_1m.json`);
   const dailyCachePath = path.join(CACHE_DIR, `SPX_${dateISO}_1m_daily.json`);
   const today = new Date().toISOString().slice(0, 10);
@@ -197,7 +211,7 @@ export async function buildChartPayload(dateISO, tf = '1m') {
   const events = [];
   let eventId = 0;
   for (const e of execs) {
-    const epoch = Math.floor(Date.parse(e.dt + 'Z') / 1000);
+    const epoch = wallClockToEpoch(e.dt);
     if (Number.isNaN(epoch)) continue;
     const barTime = Math.floor(epoch / tfSec) * tfSec;
     const t = trades.find(t => t.id === e.trade_id);
@@ -239,8 +253,8 @@ export async function buildChartPayload(dateISO, tf = '1m') {
 
   const outTrades = trades.map(t => {
     const m = tradeMeta.get(t.id) || {};
-    const entryEpoch = t.entry_dt ? Math.floor(Date.parse(t.entry_dt + 'Z') / 1000) : null;
-    const exitEpoch  = t.exit_dt  ? Math.floor(Date.parse(t.exit_dt  + 'Z') / 1000) : null;
+    const entryEpoch = t.entry_dt ? wallClockToEpoch(t.entry_dt) : null;
+    const exitEpoch  = t.exit_dt  ? wallClockToEpoch(t.exit_dt) : null;
     return {
       id: t.id,
       symbol: t.symbol,

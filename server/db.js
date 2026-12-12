@@ -82,6 +82,15 @@ function addColumnIfMissing(table, col, def) {
 }
 addColumnIfMissing('trades', 'import_id', 'INTEGER');
 
+// Strikes Analysis (added 2026-05). SPX cash-index price at the minute the
+// trade was opened/closed, resolved from the 1m candle cache. Stored on the
+// trade row so the dashboard doesn't have to re-fetch on every page load.
+// Nullable: backfilled by scripts/backfill-spx-prices.js; rows for which the
+// candle is unavailable (data gap, halt, future fetch) stay NULL and get
+// retried on the next visit to /strikes.
+addColumnIfMissing('trades', 'spx_at_entry', 'REAL');
+addColumnIfMissing('trades', 'spx_at_exit', 'REAL');
+
 // v1→v2: the legacy imports table had `user_id INTEGER NOT NULL` with a FK to
 // users(id). Single-user mode never supplies a user_id, so INSERTs fail with
 // "NOT NULL constraint failed: imports.user_id". Rebuild the table without it.

@@ -23,6 +23,7 @@
   let arrangeMode = false;
   let shareMode = false;
   let shareSelected = new Set();
+  const SHARE_HELPER_URL = '/assets/cards-share.js?v=carousel8';
 
   // ---------- styles ----------
   const css = `
@@ -183,6 +184,9 @@
   function iconCheck() {
     return `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
+  function iconExpand() {
+    return `<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5L8.8 7.2"/><path d="M6.5 13.5h-4v-4"/><path d="M2.5 13.5l4.7-4.7"/></g></svg>`;
+  }
 
   // ---------- card decoration ----------
   function decorateCard(card) {
@@ -197,7 +201,7 @@
     while (card.firstChild) body.appendChild(card.firstChild);
     card.appendChild(body);
 
-    // Chrome: grip, eye, share-check.
+    // Chrome: grip, eye, expand-launch, share-check.
     const chrome = document.createElement('div');
     chrome.className = 'tl-card-chrome';
     chrome.innerHTML = `
@@ -206,6 +210,24 @@
       <button class="tl-share-check" type="button" title="Include in share PNG" aria-pressed="false" hidden>${iconCheck()}</button>
     `;
     card.appendChild(chrome);
+
+    const expandBtn = body.querySelector('button.expand');
+    if (expandBtn) {
+      expandBtn.hidden = true;
+      expandBtn.setAttribute('aria-hidden', 'true');
+      expandBtn.tabIndex = -1;
+      const launch = document.createElement('button');
+      launch.className = 'tl-cbtn tl-launch';
+      launch.type = 'button';
+      launch.title = (expandBtn.textContent || 'Expand').trim();
+      launch.setAttribute('aria-label', launch.title);
+      launch.innerHTML = iconExpand();
+      chrome.insertBefore(launch, chrome.querySelector('.tl-share-check'));
+      launch.addEventListener('click', (e) => {
+        e.stopPropagation();
+        expandBtn.click();
+      });
+    }
 
     const heightCtl = document.createElement('div');
     heightCtl.className = 'tl-height-ctl';
@@ -449,7 +471,7 @@
     if (!window.__tlShareReady) {
       await new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = '/assets/cards-share.js';
+        s.src = SHARE_HELPER_URL;
         s.onload = resolve; s.onerror = reject;
         document.head.appendChild(s);
       }).catch(() => { alert('Failed to load share helper.'); });
@@ -759,6 +781,20 @@
       renderHiddenTray();
     },
     getState: () => Object.assign({}, state),
+    jumpTo: (id) => {
+      const target = document.getElementById(id) ||
+                     document.querySelector(`[data-card-id="${id}"]`);
+      if (!target) return;
+      if (target.classList.contains('tl-card-hidden') || state.hidden.includes(id)) {
+        unhideCard(id);
+      }
+      if (carouselActive && carouselContainer) {
+        const cards = visibleCards();
+        const idx = cards.findIndex(c => cardIdOf(c) === id || c.id === id);
+        if (idx !== -1) { scrollToCard(idx, true); return; }
+      }
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
   };
 
   if (document.readyState === 'loading') {

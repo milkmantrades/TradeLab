@@ -1,0 +1,577 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strikes Analysis — Trade Performance Lab</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#08090b; --surface:#101114; --surface2:#15171b; --elev:#1a1d23; --line:#2a2e36;
+  --text:#f4f1ea; --muted:#9d9a91; --soft:#d8d2c5;
+  --green:#30d158; --red:#ff453a; --amber:#ffd166; --blue:#66a3ff; --violet:#a78bfa;
+  --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.30);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);line-height:1.45;font-feature-settings:"tnum" 1}
+.page{width:min(100%,1320px);margin:0 auto;padding:clamp(20px,3.5vw,56px);background:linear-gradient(180deg,#0b0c0f 0%,#08090b 42%,#07080a 100%)}
+header.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:30px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.title{font-size:clamp(38px,5.4vw,68px);line-height:.92;font-weight:760;letter-spacing:-.055em;margin:0}
+.eyebrow{color:var(--amber);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+.sub{max-width:760px;font-size:clamp(14px,1.3vw,17px);color:var(--muted);font-weight:520;margin-top:14px}
+nav.hero-nav{display:flex;gap:8px;flex-wrap:wrap;align-self:end}
+.hero-nav-link{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#13151a;color:var(--soft);text-decoration:none;font-weight:700;font-size:13px}
+.hero-nav-link:hover{border-color:#5b6473;background:#1b1f27;color:#fff}
+.hero-nav-link.active{background:linear-gradient(180deg,#ffd166,#e7b042);color:#0a0a0a;border-color:#ffd166}
+
+.filterbar{position:sticky;top:0;z-index:30;margin:0 0 26px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:rgba(12,13,16,.90);backdrop-filter:blur(16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 34px rgba(0,0,0,.25)}
+.rangeCtl{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:#101217;color:var(--soft);min-height:40px;padding:7px 12px;font-weight:750;font-size:12px}
+.rangeCtl label{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.rangeCtl input{background:#0b0c0f;color:var(--soft);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 8px;font:inherit;min-width:140px}
+.pill{border:1px solid var(--line);border-radius:999px;background:#13151a;color:var(--soft);min-height:40px;padding:0 16px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.pill:hover{border-color:#5b6473;background:#1b1f27;color:#fff}
+.pill.primary{background:linear-gradient(180deg,#ffd166,#e7b042);color:#0a0a0a;border-color:#ffd166}
+.status{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-weight:800}
+.val{font-size:clamp(20px,1.8vw,28px);font-weight:760;letter-spacing:-.045em;margin-top:10px;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--muted);font-weight:560;margin-top:6px}
+.good{color:var(--green)} .bad{color:var(--red)} .amber{color:var(--amber)} .blue{color:var(--blue)} .violet{color:var(--violet)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.panel{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;position:relative;min-width:0}
+.panel h2{margin:0;font-size:clamp(18px,1.6vw,22px);font-weight:720;letter-spacing:-.025em}
+.panel .hint{font-size:13px;color:var(--muted);font-weight:520;margin:8px 0 18px;line-height:1.5}
+.panel.wide{grid-column:1/-1}
+
+svg.chart{width:100%;height:auto;display:block;font-family:inherit;font-feature-settings:"tnum" 1}
+
+table.dataTable{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+table.dataTable th,table.dataTable td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.dataTable th{font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px;text-align:right}
+table.dataTable th:first-child,table.dataTable td:first-child{text-align:left}
+table.dataTable tbody tr:hover{background:rgba(255,255,255,.03)}
+
+.legendRow{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legendKey{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+
+.tooltipBox{position:fixed;pointer-events:none;background:#0d0f13;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.5;color:var(--soft);box-shadow:0 14px 38px rgba(0,0,0,.55);z-index:99;display:none;font-variant-numeric:tabular-nums}
+.empty{padding:34px;text-align:center;color:var(--muted);font-weight:560;font-size:14px}
+
+@media (max-width:880px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .panel.wide{grid-column:1/-1}
+}
+@media (max-width:620px){
+  .page{padding:16px}
+  header.hero{grid-template-columns:1fr;gap:14px;align-items:start;margin-bottom:20px;padding-bottom:16px}
+  .title{font-size:clamp(34px,11vw,46px);letter-spacing:-.045em;overflow-wrap:anywhere}
+  .sub{font-size:14px;margin-top:10px}
+  nav.hero-nav{gap:6px}
+  .hero-nav-link{height:36px;padding:0 12px;font-size:12px}
+  .filterbar{padding:10px;gap:8px;border-radius:16px;margin-bottom:18px}
+  .filterbar .status{display:none}
+  .rangeCtl{padding:6px 10px;font-size:11px;flex:1 1 140px;min-width:0}
+  .rangeCtl input{min-width:0;width:100%;flex:1;font-size:13px;padding:5px 6px}
+  .pill{min-height:36px;padding:0 12px;font-size:12px}
+  .cards{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .card{padding:14px;border-radius:14px}
+  .val{font-size:18px;white-space:normal;overflow-wrap:anywhere}
+  .panel{padding:16px;border-radius:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .panel h2{font-size:18px}
+  .panel .hint{font-size:12px;margin-bottom:14px}
+  table.dataTable{font-size:11px}
+  table.dataTable th,table.dataTable td{padding:6px 8px}
+}
+</style>
+</head><body>
+<div class="page">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Strike-distance analytics</div>
+      <h1 class="title">Strikes Analysis</h1>
+      <div class="sub">Profit, loss, and variance attributed to <strong>how far OTM the strike sat</strong> versus SPX cash at entry and exit. SPX-cash-comparable trades only (SPXW, SPX, XSP normalized ×10).</div>
+    </div>
+    <nav class="hero-nav" aria-label="Sections">
+      <a href="/" class="hero-nav-link">Overall</a>
+      <a href="/today" class="hero-nav-link">Daily</a>
+      <a href="/strikes" class="hero-nav-link active">Strikes</a>
+      <a href="/trades" class="hero-nav-link">Manage</a>
+      <a href="/doctor" class="hero-nav-link">Doctor</a>
+    </nav>
+  </header>
+
+  <div class="filterbar">
+    <div class="rangeCtl">
+      <label for="startDate">From</label>
+      <input id="startDate" type="date">
+    </div>
+    <div class="rangeCtl">
+      <label for="endDate">To</label>
+      <input id="endDate" type="date">
+    </div>
+    <button class="pill primary" id="applyBtn">Apply</button>
+    <button class="pill" data-preset="all">All-time</button>
+    <button class="pill" data-preset="30">30d</button>
+    <button class="pill" data-preset="7">7d</button>
+    <button class="pill" data-preset="today">Latest</button>
+    <span class="status" id="statusLine">Loading…</span>
+  </div>
+
+  <div class="cards" id="summaryCards"></div>
+
+  <div class="grid" id="charts">
+    <section class="panel wide">
+      <h2>Entry-distance scatter</h2>
+      <div class="hint">One dot per trade. X = SPX points OTM at the minute of entry (negative = already ITM). Y = net P&L. Calls in <span style="color:var(--blue)">blue</span>, puts in <span style="color:var(--violet)">violet</span>. The premise of the dashboard is: where on this axis do my profitable trades live?</div>
+      <svg class="chart" id="scatterChart" viewBox="0 0 1000 420"></svg>
+    </section>
+
+    <section class="panel wide">
+      <h2>Distance-band performance</h2>
+      <div class="hint">Bucketed by entry distance. Net P&L per bucket, win-rate, trade count, and per-trade standard deviation (variance proxy). Reads top-to-bottom: which strike-distance "lane" generates most of the gains and how noisy each lane is.</div>
+      <svg class="chart" id="bucketChart" viewBox="0 0 1000 360"></svg>
+      <table class="dataTable" id="bucketTable" style="margin-top:18px"></table>
+    </section>
+
+    <section class="panel wide">
+      <h2>Entry → Exit drift</h2>
+      <div class="hint">Each line traces a single trade from its entry distance (left dot) to its exit distance (right dot). Up = win, down = loss. Lines crossing the 0-axis are positions that went ITM mid-trade. Useful for spotting "I held too long" or "I closed too early before it went ITM" patterns.</div>
+      <svg class="chart" id="flowChart" viewBox="0 0 1000 440"></svg>
+    </section>
+
+    <section class="panel wide">
+      <h2>Cohorts: did it cross ITM?</h2>
+      <div class="hint">Four states, by how the trade's relationship to the strike evolved: stayed OTM (closer to ATM is still "stayed"), drifted further OTM (the worst zone for buyers — theta decay zone), crossed ITM, or already ITM at entry. P&L per cohort answers: am I best when SPX moves toward my strike, or when I just exit the noise quickly?</div>
+      <svg class="chart" id="cohortChart" viewBox="0 0 1000 280"></svg>
+      <table class="dataTable" id="cohortTable" style="margin-top:18px"></table>
+    </section>
+
+    <section class="panel wide">
+      <h2>Trade-by-trade ledger</h2>
+      <div class="hint">Every analyzed trade in the selected range. Sortable by header click. Strike is normalized to SPX scale (XSP ×10).</div>
+      <table class="dataTable" id="tradesTable"></table>
+    </section>
+  </div>
+</div>
+
+<div class="tooltipBox" id="tooltip"></div>
+
+<script type="module">
+const $ = (sel) => document.querySelector(sel);
+const tt = $('#tooltip');
+
+const fmtMoney = (n) => (n == null || !isFinite(n)) ? '—' : (n < 0 ? '-' : '') + '$' + Math.abs(n).toFixed(2);
+const fmtPts   = (n) => (n == null || !isFinite(n)) ? '—' : (n >= 0 ? '+' : '') + n.toFixed(2);
+const fmtPct   = (n) => (n == null || !isFinite(n)) ? '—' : (n * 100).toFixed(1) + '%';
+
+// ---- URL state (start/end carry over from other dashboards) ----
+const qs = new URLSearchParams(location.search);
+const initialStart = qs.get('start') || '';
+const initialEnd   = qs.get('end')   || '';
+$('#startDate').value = initialStart;
+$('#endDate').value   = initialEnd;
+
+async function fetchPayload(start, end) {
+  const u = new URL('/api/metrics/strikes', location.origin);
+  if (start) u.searchParams.set('start', start);
+  if (end)   u.searchParams.set('end', end);
+  const r = await fetch(u);
+  if (!r.ok) throw new Error(`API error ${r.status}`);
+  return r.json();
+}
+
+function updateUrl(start, end) {
+  const u = new URL(location.href);
+  if (start) u.searchParams.set('start', start); else u.searchParams.delete('start');
+  if (end)   u.searchParams.set('end', end);     else u.searchParams.delete('end');
+  history.replaceState(null, '', u.toString());
+}
+
+// ---- Tooltip helpers ----
+function showTip(html, ev) {
+  tt.innerHTML = html;
+  tt.style.display = 'block';
+  const pad = 14;
+  const r = tt.getBoundingClientRect();
+  let x = ev.clientX + pad;
+  let y = ev.clientY + pad;
+  if (x + r.width > window.innerWidth - 8)  x = ev.clientX - r.width - pad;
+  if (y + r.height > window.innerHeight - 8) y = ev.clientY - r.height - pad;
+  tt.style.left = x + 'px';
+  tt.style.top  = y + 'px';
+}
+function hideTip() { tt.style.display = 'none'; }
+
+// ---- Summary cards ----
+function renderSummary(s) {
+  const cards = [
+    { label:'In-scope trades', val: s.in_scope.toLocaleString(), note: s.out_of_scope ? `${s.out_of_scope} excluded (non-SPX root)` : 'SPXW · SPX · XSP' },
+    { label:'Net P&L (range)', val: fmtMoney(s.net_pnl), cls: s.net_pnl >= 0 ? 'good' : 'bad' },
+    { label:'Avg entry distance', val: fmtPts(s.avg_entry_distance) + ' pts', note: 'positive = OTM' },
+    { label:'Median entry distance', val: fmtPts(s.median_entry_distance) + ' pts' },
+    { label:'Crossed ITM', val: fmtPct(s.crossed_itm_pct), note: `${s.crossed_itm_count} trade(s)`, cls:'amber' },
+    s.missing_spx > 0 ? { label:'Missing SPX (out-of-RTH)', val: s.missing_spx.toString(), note: 'pre-market / halt — excluded from charts', cls:'amber' } : null
+  ].filter(Boolean);
+  $('#summaryCards').innerHTML = cards.map(c => `
+    <div class="card">
+      <div class="label">${c.label}</div>
+      <div class="val ${c.cls||''}">${c.val}</div>
+      ${c.note ? `<div class="note">${c.note}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// ---- Shared chart utils ----
+function linearScale(domain, range) {
+  const [d0, d1] = domain, [r0, r1] = range;
+  const span = d1 - d0 || 1;
+  return (v) => r0 + (v - d0) / span * (r1 - r0);
+}
+function niceTicks(min, max, count = 6) {
+  const span = max - min;
+  const step = Math.pow(10, Math.floor(Math.log10(span / count)));
+  const err = (count * step) / span;
+  const m = err <= 0.15 ? 10 : err <= 0.35 ? 5 : err <= 0.75 ? 2 : 1;
+  const s = step * m;
+  const ticks = [];
+  for (let v = Math.ceil(min / s) * s; v <= max; v += s) ticks.push(v);
+  return ticks;
+}
+
+// ---- Scatter (entry distance vs net P&L) ----
+function renderScatter(points) {
+  const svg = $('#scatterChart');
+  const W = 1000, H = 420;
+  const M = { l: 70, r: 24, t: 16, b: 44 };
+  svg.innerHTML = '';
+  if (!points.length) { svg.outerHTML = svg.outerHTML.replace('></svg>', '><text x="500" y="200" text-anchor="middle" fill="#9d9a91" font-size="14">No trades in range</text></svg>'); return; }
+
+  const xs = points.map(p => p.x), ys = points.map(p => p.y);
+  const xMin = Math.min(0, ...xs) - 1, xMax = Math.max(0, ...xs) + 1;
+  const yPad = Math.max(Math.abs(Math.min(...ys)), Math.abs(Math.max(...ys))) * 0.1 || 50;
+  const yMin = Math.min(...ys) - yPad, yMax = Math.max(...ys) + yPad;
+  const x = linearScale([xMin, xMax], [M.l, W - M.r]);
+  const y = linearScale([yMin, yMax], [H - M.b, M.t]);
+
+  // grid + axes
+  const xTicks = niceTicks(xMin, xMax, 8);
+  const yTicks = niceTicks(yMin, yMax, 5);
+  let html = '';
+  for (const t of xTicks) {
+    html += `<line x1="${x(t)}" x2="${x(t)}" y1="${M.t}" y2="${H - M.b}" stroke="#1f2229" stroke-width="1"/>`;
+    html += `<text x="${x(t)}" y="${H - M.b + 18}" text-anchor="middle" fill="#9d9a91" font-size="11">${t}</text>`;
+  }
+  for (const t of yTicks) {
+    html += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(t)}" y2="${y(t)}" stroke="#1f2229" stroke-width="1"/>`;
+    html += `<text x="${M.l - 8}" y="${y(t) + 4}" text-anchor="end" fill="#9d9a91" font-size="11">${t >= 0 ? '$' + t.toFixed(0) : '-$' + Math.abs(t).toFixed(0)}</text>`;
+  }
+  // zero lines
+  html += `<line x1="${x(0)}" x2="${x(0)}" y1="${M.t}" y2="${H - M.b}" stroke="#3a3f49" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  html += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(0)}" y2="${y(0)}" stroke="#3a3f49" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  // axis titles
+  html += `<text x="${M.l - 50}" y="${(M.t + H - M.b) / 2}" text-anchor="middle" fill="#9d9a91" font-size="11" transform="rotate(-90 ${M.l - 50},${(M.t + H - M.b) / 2})">Net P&L ($)</text>`;
+  html += `<text x="${(M.l + W - M.r) / 2}" y="${H - 8}" text-anchor="middle" fill="#9d9a91" font-size="11">SPX points OTM at entry (negative = already ITM)</text>`;
+  // ATM / OTM labels above x-axis
+  html += `<text x="${x(0) - 6}" y="${M.t + 14}" text-anchor="end" fill="#3a3f49" font-size="10">← ITM</text>`;
+  html += `<text x="${x(0) + 6}" y="${M.t + 14}" text-anchor="start" fill="#3a3f49" font-size="10">OTM →</text>`;
+
+  // dots
+  for (const p of points) {
+    const color = p.right === 'C' ? '#66a3ff' : '#a78bfa';
+    const fill = p.y >= 0 ? color : '#ff453a99';
+    html += `<circle class="pt" cx="${x(p.x)}" cy="${y(p.y)}" r="3.5" fill="${fill}" fill-opacity="0.7" stroke="${color}" stroke-width="1" data-id="${p.id}" data-x="${p.x}" data-y="${p.y}" data-r="${p.right}"/>`;
+  }
+  svg.innerHTML = html;
+
+  for (const dot of svg.querySelectorAll('.pt')) {
+    dot.addEventListener('mouseenter', (ev) => {
+      const right = dot.dataset.r === 'C' ? 'Call' : 'Put';
+      showTip(`<strong>${dot.dataset.id}</strong> · ${right}<br>Entry dist: ${fmtPts(+dot.dataset.x)} pts<br>P&L: ${fmtMoney(+dot.dataset.y)}`, ev);
+    });
+    dot.addEventListener('mousemove', (ev) => showTip(tt.innerHTML, ev));
+    dot.addEventListener('mouseleave', hideTip);
+  }
+}
+
+// ---- Distance-band bar chart ----
+function renderBuckets(buckets) {
+  const svg = $('#bucketChart');
+  const tbl = $('#bucketTable');
+  const W = 1000, H = 360;
+  const M = { l: 80, r: 100, t: 22, b: 56 };
+  const items = buckets.filter(b => b.count > 0);
+  if (!items.length) { svg.innerHTML = `<text x="500" y="140" text-anchor="middle" fill="#9d9a91" font-size="14">No trades in range</text>`; tbl.innerHTML = ''; return; }
+
+  const yNetMax = Math.max(0, ...items.map(b => b.net));
+  const yNetMin = Math.min(0, ...items.map(b => b.net));
+  const yPad = Math.max(Math.abs(yNetMax), Math.abs(yNetMin)) * 0.1 || 50;
+  const y = linearScale([yNetMin - yPad, yNetMax + yPad], [H - M.b, M.t]);
+  const bandW = (W - M.l - M.r) / items.length;
+  const barW = Math.min(60, bandW * 0.55);
+
+  let html = '';
+  // y axis grid + ticks
+  const yTicks = niceTicks(yNetMin - yPad, yNetMax + yPad, 5);
+  for (const t of yTicks) {
+    html += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(t)}" y2="${y(t)}" stroke="#1f2229" stroke-width="1"/>`;
+    html += `<text x="${M.l - 8}" y="${y(t) + 4}" text-anchor="end" fill="#9d9a91" font-size="11">${t >= 0 ? '$' + t.toFixed(0) : '-$' + Math.abs(t).toFixed(0)}</text>`;
+  }
+  html += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(0)}" y2="${y(0)}" stroke="#3a3f49" stroke-width="1.5"/>`;
+
+  // bars + labels
+  items.forEach((b, i) => {
+    const cx = M.l + bandW * (i + 0.5);
+    const top = y(Math.max(0, b.net)), bot = y(Math.min(0, b.net));
+    const color = b.net >= 0 ? '#30d158' : '#ff453a';
+    html += `<rect class="bkt" x="${cx - barW/2}" y="${top}" width="${barW}" height="${bot - top}" fill="${color}" fill-opacity="0.78" stroke="${color}" stroke-width="1" rx="4" data-i="${i}"/>`;
+    html += `<text x="${cx}" y="${b.net >= 0 ? top - 6 : bot + 14}" text-anchor="middle" fill="#f4f1ea" font-size="12" font-weight="700">${b.net >= 0 ? '$' : '-$'}${Math.abs(b.net).toFixed(0)}</text>`;
+    html += `<text x="${cx}" y="${H - M.b + 18}" text-anchor="middle" fill="#d8d2c5" font-size="11" font-weight="700">${b.label}</text>`;
+    html += `<text x="${cx}" y="${H - M.b + 34}" text-anchor="middle" fill="#9d9a91" font-size="10">${b.count} · ${(b.win_rate*100).toFixed(0)}% W</text>`;
+  });
+
+  // right-side legend for win-rate
+  html += `<text x="${W - M.r + 12}" y="${M.t + 12}" fill="#9d9a91" font-size="11">trades · win%</text>`;
+  svg.innerHTML = html;
+
+  // hover
+  for (const rect of svg.querySelectorAll('.bkt')) {
+    const b = items[+rect.dataset.i];
+    rect.addEventListener('mouseenter', (ev) => {
+      showTip(`<strong>${b.label}</strong><br>Net: ${fmtMoney(b.net)} · ${b.count} trades<br>Win rate: ${fmtPct(b.win_rate)}<br>Avg P&L: ${fmtMoney(b.avg_pnl)}<br>Stdev: ${fmtMoney(b.stdev)}`, ev);
+    });
+    rect.addEventListener('mousemove', (ev) => showTip(tt.innerHTML, ev));
+    rect.addEventListener('mouseleave', hideTip);
+  }
+
+  // Table
+  tbl.innerHTML = `
+    <thead><tr><th>Bucket</th><th>Trades</th><th>Wins</th><th>Losses</th><th>Win rate</th><th>Net</th><th>Avg</th><th>Stdev</th></tr></thead>
+    <tbody>
+      ${buckets.map(b => `
+        <tr>
+          <td>${b.label}</td>
+          <td>${b.count}</td>
+          <td>${b.wins}</td>
+          <td>${b.losses}</td>
+          <td>${fmtPct(b.win_rate)}</td>
+          <td class="${b.net >= 0 ? 'good' : 'bad'}">${fmtMoney(b.net)}</td>
+          <td>${fmtMoney(b.avg_pnl)}</td>
+          <td>${fmtMoney(b.stdev)}</td>
+        </tr>
+      `).join('')}
+    </tbody>`;
+}
+
+// ---- Entry → exit flow ----
+function renderFlow(flow) {
+  const svg = $('#flowChart');
+  const W = 1000, H = 440;
+  const M = { l: 70, r: 24, t: 24, b: 50 };
+  if (!flow.length) { svg.innerHTML = `<text x="500" y="200" text-anchor="middle" fill="#9d9a91" font-size="14">No trades with exit-time SPX in range</text>`; return; }
+  const xs = flow.flatMap(f => [f.from, f.to]);
+  const ys = flow.map(f => f.pnl);
+  const xMin = Math.min(0, ...xs) - 1, xMax = Math.max(0, ...xs) + 1;
+  const yPad = Math.max(Math.abs(Math.min(...ys)), Math.abs(Math.max(...ys))) * 0.1 || 50;
+  const yMin = Math.min(...ys) - yPad, yMax = Math.max(...ys) + yPad;
+  const x = linearScale([xMin, xMax], [M.l, W - M.r]);
+  const y = linearScale([yMin, yMax], [H - M.b, M.t]);
+
+  let html = '';
+  for (const t of niceTicks(xMin, xMax, 8)) {
+    html += `<line x1="${x(t)}" x2="${x(t)}" y1="${M.t}" y2="${H - M.b}" stroke="#1f2229"/>`;
+    html += `<text x="${x(t)}" y="${H - M.b + 18}" text-anchor="middle" fill="#9d9a91" font-size="11">${t}</text>`;
+  }
+  for (const t of niceTicks(yMin, yMax, 5)) {
+    html += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(t)}" y2="${y(t)}" stroke="#1f2229"/>`;
+    html += `<text x="${M.l - 8}" y="${y(t) + 4}" text-anchor="end" fill="#9d9a91" font-size="11">${t >= 0 ? '$' + t.toFixed(0) : '-$' + Math.abs(t).toFixed(0)}</text>`;
+  }
+  html += `<line x1="${x(0)}" x2="${x(0)}" y1="${M.t}" y2="${H - M.b}" stroke="#3a3f49" stroke-dasharray="4 4"/>`;
+  html += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(0)}" y2="${y(0)}" stroke="#3a3f49" stroke-dasharray="4 4"/>`;
+  html += `<text x="${(M.l + W - M.r) / 2}" y="${H - 8}" text-anchor="middle" fill="#9d9a91" font-size="11">SPX points OTM (negative = ITM)</text>`;
+
+  for (const f of flow) {
+    const color = f.pnl >= 0 ? '#30d158' : '#ff453a';
+    html += `<line class="flw" x1="${x(f.from)}" y1="${y(f.pnl)}" x2="${x(f.to)}" y2="${y(f.pnl)}" stroke="${color}" stroke-opacity="0.55" stroke-width="1.4" data-id="${f.id}" data-from="${f.from}" data-to="${f.to}" data-p="${f.pnl}" data-r="${f.right}"/>`;
+    html += `<circle cx="${x(f.from)}" cy="${y(f.pnl)}" r="3" fill="${color}" fill-opacity="0.95"/>`;
+    html += `<circle cx="${x(f.to)}"   cy="${y(f.pnl)}" r="3" fill="${color}" fill-opacity="0.4" stroke="${color}"/>`;
+  }
+  svg.innerHTML = html;
+
+  for (const ln of svg.querySelectorAll('.flw')) {
+    ln.style.cursor = 'pointer';
+    ln.addEventListener('mouseenter', (ev) => {
+      ln.setAttribute('stroke-width', '3'); ln.setAttribute('stroke-opacity', '1');
+      const right = ln.dataset.r === 'C' ? 'Call' : 'Put';
+      showTip(`<strong>${ln.dataset.id}</strong> · ${right}<br>Entry: ${fmtPts(+ln.dataset.from)} → Exit: ${fmtPts(+ln.dataset.to)}<br>Drift: ${fmtPts((+ln.dataset.to) - (+ln.dataset.from))} pts<br>P&L: ${fmtMoney(+ln.dataset.p)}`, ev);
+    });
+    ln.addEventListener('mousemove', (ev) => showTip(tt.innerHTML, ev));
+    ln.addEventListener('mouseleave', () => { ln.setAttribute('stroke-width','1.4'); ln.setAttribute('stroke-opacity','0.55'); hideTip(); });
+  }
+}
+
+// ---- Cohort chart + table ----
+function renderCohorts(cohorts) {
+  const svg = $('#cohortChart');
+  const tbl = $('#cohortTable');
+  const W = 1000, H = 280, M = { l: 80, r: 24, t: 22, b: 70 };
+  const has = cohorts.filter(c => c.wins + c.losses > 0);
+  if (!has.length) { svg.innerHTML = `<text x="500" y="140" text-anchor="middle" fill="#9d9a91" font-size="14">No cohort data</text>`; tbl.innerHTML = ''; return; }
+
+  // grouped bars: net_wins (green, stacked up) + net_losses (red, stacked down)
+  const yMax = Math.max(0, ...cohorts.map(c => c.net_wins));
+  const yMin = Math.min(0, ...cohorts.map(c => c.net_losses));
+  const yPad = Math.max(Math.abs(yMax), Math.abs(yMin)) * 0.1 || 50;
+  const y = linearScale([yMin - yPad, yMax + yPad], [H - M.b, M.t]);
+  const bandW = (W - M.l - M.r) / cohorts.length;
+  const barW = Math.min(70, bandW * 0.5);
+
+  let html = '';
+  for (const t of niceTicks(yMin - yPad, yMax + yPad, 5)) {
+    html += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(t)}" y2="${y(t)}" stroke="#1f2229"/>`;
+    html += `<text x="${M.l - 8}" y="${y(t) + 4}" text-anchor="end" fill="#9d9a91" font-size="11">${t >= 0 ? '$' + t.toFixed(0) : '-$' + Math.abs(t).toFixed(0)}</text>`;
+  }
+  html += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(0)}" y2="${y(0)}" stroke="#3a3f49" stroke-width="1.5"/>`;
+
+  cohorts.forEach((c, i) => {
+    const cx = M.l + bandW * (i + 0.5);
+    // wins bar (positive)
+    if (c.net_wins) {
+      const top = y(c.net_wins);
+      html += `<rect x="${cx - barW/2}" y="${top}" width="${barW}" height="${y(0) - top}" fill="#30d158" fill-opacity="0.8" rx="4"/>`;
+      html += `<text x="${cx}" y="${top - 6}" text-anchor="middle" fill="#f4f1ea" font-size="11" font-weight="700">+${fmtMoney(c.net_wins).replace('$','$')}</text>`;
+    }
+    // losses bar (negative)
+    if (c.net_losses) {
+      const bot = y(c.net_losses);
+      html += `<rect x="${cx - barW/2}" y="${y(0)}" width="${barW}" height="${bot - y(0)}" fill="#ff453a" fill-opacity="0.8" rx="4"/>`;
+      html += `<text x="${cx}" y="${bot + 14}" text-anchor="middle" fill="#f4f1ea" font-size="11" font-weight="700">${fmtMoney(c.net_losses)}</text>`;
+    }
+    // label: short version
+    const short = c.key === 'stayed_otm' ? 'Stayed OTM'
+                 : c.key === 'crossed_itm' ? 'Crossed ITM'
+                 : c.key === 'drifted_otm' ? 'Drifted OTM'
+                 : 'Started ITM';
+    html += `<text x="${cx}" y="${H - M.b + 22}" text-anchor="middle" fill="#d8d2c5" font-size="12" font-weight="700">${short}</text>`;
+    html += `<text x="${cx}" y="${H - M.b + 38}" text-anchor="middle" fill="#9d9a91" font-size="10">${c.wins}W · ${c.losses}L · ${fmtPct(c.win_rate)}</text>`;
+  });
+
+  svg.innerHTML = html;
+
+  tbl.innerHTML = `
+    <thead><tr><th>Cohort</th><th>Wins</th><th>Losses</th><th>Win rate</th><th>Net wins</th><th>Net losses</th><th>Avg win</th><th>Avg loss</th></tr></thead>
+    <tbody>
+      ${cohorts.map(c => `
+        <tr>
+          <td>${c.label}</td>
+          <td>${c.wins}</td>
+          <td>${c.losses}</td>
+          <td>${fmtPct(c.win_rate)}</td>
+          <td class="good">${fmtMoney(c.net_wins)}</td>
+          <td class="bad">${fmtMoney(c.net_losses)}</td>
+          <td>${fmtMoney(c.avg_win)}</td>
+          <td>${fmtMoney(c.avg_loss)}</td>
+        </tr>
+      `).join('')}
+    </tbody>`;
+}
+
+// ---- Trade ledger ----
+let _trades = [];
+let _sortKey = 'entry_dt', _sortDir = -1;
+function renderTrades(trades) {
+  _trades = trades;
+  const tbl = $('#tradesTable');
+  const cols = [
+    { k:'id', label:'Trade ID', fmt: v => v },
+    { k:'symbol', label:'Symbol', fmt: v => v },
+    { k:'right', label:'C/P', fmt: v => v || '—' },
+    { k:'entry_dt', label:'Entry (CT)', fmt: v => (v || '').replace('T',' ').slice(0,16) },
+    { k:'exit_dt', label:'Exit (CT)', fmt: v => (v || '').replace('T',' ').slice(0,16) },
+    { k:'spx_at_entry', label:'SPX in', fmt: v => v == null ? '—' : v.toFixed(2) },
+    { k:'spx_at_exit', label:'SPX out', fmt: v => v == null ? '—' : v.toFixed(2) },
+    { k:'entry_distance', label:'Entry dist', fmt: v => v == null ? '—' : fmtPts(v) },
+    { k:'exit_distance',  label:'Exit dist',  fmt: v => v == null ? '—' : fmtPts(v) },
+    { k:'net_pnl', label:'P&L', fmt: v => fmtMoney(v), cls: v => v >= 0 ? 'good' : 'bad' }
+  ];
+  const sorted = [...trades].sort((a, b) => {
+    const av = a[_sortKey], bv = b[_sortKey];
+    if (av == null && bv == null) return 0;
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    return av < bv ? -_sortDir : av > bv ? _sortDir : 0;
+  });
+  tbl.innerHTML = `
+    <thead><tr>${cols.map(c => `<th data-k="${c.k}" style="cursor:pointer">${c.label}${_sortKey === c.k ? (_sortDir === 1 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>
+    <tbody>
+      ${sorted.slice(0, 500).map(t => `
+        <tr>${cols.map(c => `<td class="${c.cls ? c.cls(t[c.k]) : ''}">${c.fmt(t[c.k])}</td>`).join('')}</tr>
+      `).join('')}
+    </tbody>
+    ${sorted.length > 500 ? `<tfoot><tr><td colspan="${cols.length}" style="text-align:center;color:var(--muted)">(showing first 500 of ${sorted.length})</td></tr></tfoot>` : ''}
+  `;
+  for (const th of tbl.querySelectorAll('th[data-k]')) {
+    th.addEventListener('click', () => {
+      const k = th.dataset.k;
+      if (k === _sortKey) _sortDir *= -1; else { _sortKey = k; _sortDir = -1; }
+      renderTrades(_trades);
+    });
+  }
+}
+
+// ---- Orchestration ----
+async function reload() {
+  $('#statusLine').textContent = 'Loading…';
+  const start = $('#startDate').value || null;
+  const end   = $('#endDate').value   || null;
+  updateUrl(start, end);
+  try {
+    const p = await fetchPayload(start, end);
+    renderSummary(p.summary);
+    renderScatter(p.scatter_entry);
+    renderBuckets(p.buckets);
+    renderFlow(p.flow);
+    renderCohorts(p.cohorts);
+    renderTrades(p.trades);
+    const tag = p.range.start || p.range.end
+      ? `${p.range.start || 'start'} → ${p.range.end || 'now'}`
+      : 'all-time';
+    $('#statusLine').textContent = `${p.summary.in_scope} trade(s) · ${tag}` + (p.summary.backfilled_this_request ? ` · backfilled ${p.summary.backfilled_this_request} on this load` : '');
+    // clamp date pickers to available range
+    if (p.range.available && p.range.available.mn) {
+      $('#startDate').min = p.range.available.mn;
+      $('#endDate').min = p.range.available.mn;
+      $('#startDate').max = p.range.available.mx;
+      $('#endDate').max = p.range.available.mx;
+    }
+  } catch (e) {
+    $('#statusLine').textContent = 'Error: ' + e.message;
+  }
+}
+
+function applyPreset(p) {
+  const today = new Date().toISOString().slice(0, 10);
+  if (p === 'all') { $('#startDate').value = ''; $('#endDate').value = ''; }
+  else if (p === 'today') { $('#startDate').value = today; $('#endDate').value = today; }
+  else {
+    const d = new Date(); d.setDate(d.getDate() - parseInt(p, 10));
+    $('#startDate').value = d.toISOString().slice(0, 10);
+    $('#endDate').value = today;
+  }
+  reload();
+}
+
+$('#applyBtn').addEventListener('click', reload);
+for (const btn of document.querySelectorAll('[data-preset]')) {
+  btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+}
+$('#startDate').addEventListener('change', reload);
+$('#endDate').addEventListener('change', reload);
+
+reload();
+</script>
+</body></html>

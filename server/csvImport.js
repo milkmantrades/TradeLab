@@ -1,6 +1,7 @@
 import { parse } from 'csv-parse/sync';
 import { db } from './db.js';
 import { settlementPrice } from './settlement.js';
+import { resolveSpxForTrades } from './spxLookup.js';
 
 // Auto-detects three formats:
 //   1. Flat trade rows (one row per round-trip closed trade)
@@ -169,16 +170,20 @@ export async function importCsv(text, opts = {}) {
 
 const insertTradeSQL = `
   INSERT INTO trades (id, symbol, root, expiry, strike, right, direction, quantity,
-    entry_dt, exit_dt, entry_price, exit_price, commission, notes, synthetic_exit, import_id)
+    entry_dt, exit_dt, entry_price, exit_price, commission, notes, synthetic_exit, import_id,
+    spx_at_entry, spx_at_exit)
   VALUES (@id, @symbol, @root, @expiry, @strike, @right, @direction, @quantity,
-    @entry_dt, @exit_dt, @entry_price, @exit_price, @commission, @notes, @synthetic_exit, @import_id)
+    @entry_dt, @exit_dt, @entry_price, @exit_price, @commission, @notes, @synthetic_exit, @import_id,
+    @spx_at_entry, @spx_at_exit)
   ON CONFLICT(id) DO UPDATE SET
     symbol=excluded.symbol, root=excluded.root, expiry=excluded.expiry, strike=excluded.strike,
     right=excluded.right, direction=excluded.direction, quantity=excluded.quantity,
     entry_dt=excluded.entry_dt, exit_dt=excluded.exit_dt,
     entry_price=excluded.entry_price, exit_price=excluded.exit_price,
     commission=excluded.commission, synthetic_exit=excluded.synthetic_exit,
-    import_id=COALESCE(excluded.import_id, trades.import_id)
+    import_id=COALESCE(excluded.import_id, trades.import_id),
+    spx_at_entry=COALESCE(excluded.spx_at_entry, trades.spx_at_entry),
+    spx_at_exit=COALESCE(excluded.spx_at_exit,  trades.spx_at_exit)
 `;
 const insertExecSQL = `
   INSERT INTO executions (trade_id, dt, side, qty, price, commission)
@@ -187,10 +192,12 @@ const insertExecSQL = `
 const clearExecSQL = `DELETE FROM executions WHERE trade_id = ?`;
 
 function nextManualId() {
+  // Numeric max — string ORDER BY DESC collides past 9999 (man-9999 > man-10000
+  // lexically), and tape re-imports now allocate fresh IDs every run.
   const row = db.prepare(
-    "SELECT id FROM trades WHERE id LIKE 'man-%' ORDER BY id DESC LIMIT 1"
+    "SELECT MAX(CAST(SUBSTR(id, 5) AS INTEGER)) AS n FROM trades WHERE id LIKE 'man-%'"
   ).get();
-  const n = row ? parseInt(row.id.slice(4), 10) : 0;
+  const n = row && row.n != null ? row.n : 0;
   return `man-${String(n+1).padStart(4,'0')}`;
 }
 
@@ -255,7 +262,9 @@ function importFlat(rows, ctx) {
           commission: r.commission ? parseFloat(r.commission) : 0,
           notes: r.notes || null,
           synthetic_exit: 0,
-          import_id: importId
+          import_id: importId,
+          spx_at_entry: null,
+          spx_at_exit: null
         };
         if (dryRun) {
           previewTrades.push(row);
@@ -344,7 +353,9 @@ function importExecutions(rows, ctx) {
         commission: totalCommission,
         notes: null,
         synthetic_exit: 0,
-        import_id: importId
+        import_id: importId,
+        spx_at_entry: null,
+        spx_at_exit: null
       };
       if (dryRun) {
         previewTrades.push(tradeRow);
@@ -422,125 +433,144 @@ async function importTape(rows, ctx) {
   let inserted = 0, updated = 0, skipped = 0;
   const trades = [];
 
+  // A "round trip" is one flat-to-flat position cycle: net contracts held go
+  // 0 → … → 0. It may contain many buys (scale-ins) and many sells (scale-outs).
+  // Earlier this matcher emitted one trade per closing SELL, so a 3-lot entry
+  // scaled out in two sells counted as TWO round trips, and a position scaled in
+  // and out across a dozen fills counted as a dozen. We now walk the fills in
+  // time order, accumulate every fill into the current cycle, and emit ONE trade
+  // the moment the running net position returns to flat. The full fill ladder is
+  // preserved on that trade; downstream PnL derives weighted entry/exit prices,
+  // gross/net PnL, and per-sell FIFO PnL from the ladder.
+  const EPS = 1e-9;
   for (const [symbol, list] of bySymbol) {
     // Stable sort by dt; at the same dt, BUY must come before SELL (you can't
-    // FIFO-close a position before it was opened). This matters when broker
-    // tape rounds to the minute and groups same-minute fills.
+    // close a position before it was opened). This matters when broker tape
+    // rounds to the minute and groups same-minute fills.
     list.sort((a, b) => a.dt.localeCompare(b.dt) || (a.side === b.side ? 0 : a.side === 'BUY' ? -1 : 1));
-    const openBuys = []; // FIFO queue of remaining buy lots
+    const parsed = parseOptionDescription(symbol);
+
+    // Build one round-trip trade from an array of fills. quantity is total
+    // contracts bought (round-trip size); entry/exit prices are size-weighted
+    // averages. Overridable via `extra` for synthetic settlement / open trades.
+    const buildRoundTrip = (cycle, extra = {}) => {
+      let buyQty = 0, buyValue = 0, sellQty = 0, sellValue = 0, commission = 0;
+      for (const e of cycle) {
+        commission += e.commission || 0;
+        if (e.side === 'BUY') { buyQty += e.qty; buyValue += e.qty * e.price; }
+        else                  { sellQty += e.qty; sellValue += e.qty * e.price; }
+      }
+      return {
+        symbol,
+        entry_dt: cycle[0].dt,
+        exit_dt: extra.exit_dt !== undefined ? extra.exit_dt : cycle[cycle.length - 1].dt,
+        quantity: extra.quantity !== undefined ? extra.quantity : buyQty,
+        entry_price: buyQty > 0 ? buyValue / buyQty : 0,
+        exit_price: extra.exit_price !== undefined ? extra.exit_price : (sellQty > 0 ? sellValue / sellQty : null),
+        commission,
+        synthetic_exit: extra.synthetic_exit ? 1 : 0,
+        execs: cycle.map((e) => ({ dt: e.dt, side: e.side, qty: e.qty, price: e.price, commission: e.commission }))
+      };
+    };
+
+    let pos = 0;      // running net position (long-positive)
+    let cycle = [];   // fills accumulated since the position last left flat
     for (const e of list) {
-      if (e.side === 'BUY') {
-        openBuys.push({ remaining: e.qty, price: e.price, dt: e.dt, commPerUnit: e.commission / e.qty });
+      // A SELL while flat can't be closed against anything (reverse-chronology
+      // tape that slipped past the BUY-first tiebreak). Skip and report rather
+      // than open a phantom short.
+      if (e.side === 'SELL' && pos < EPS && cycle.length === 0) {
+        skipped++; errors.push(`sell with no open position: ${symbol} ${e.dt}`);
         continue;
       }
-      // SELL: close from oldest open buys
-      let toClose = e.qty;
-      let costSum = 0, entryDt = null, entryCommission = 0, totalQty = 0;
-      while (toClose > 0 && openBuys.length) {
-        const head = openBuys[0];
-        const take = Math.min(toClose, head.remaining);
-        if (!entryDt) entryDt = head.dt;
-        costSum += take * head.price;
-        entryCommission += take * head.commPerUnit;
-        head.remaining -= take;
-        toClose -= take;
-        totalQty += take;
-        if (head.remaining < 1e-9) openBuys.shift();
+      cycle.push(e);
+      pos += e.side === 'BUY' ? e.qty : -e.qty;
+      if (Math.abs(pos) < EPS) {                 // returned to flat → close the round trip
+        trades.push(buildRoundTrip(cycle));
+        cycle = [];
+        pos = 0;
       }
-      if (totalQty === 0) { skipped++; errors.push(`sell with no open position: ${symbol} ${e.dt}`); continue; }
-      const sellCommissionShare = e.commission * (totalQty / e.qty);
-      trades.push({
-        symbol,
-        entry_dt: entryDt,
-        exit_dt: e.dt,
-        quantity: totalQty,
-        entry_price: costSum / totalQty,
-        exit_price: e.price,
-        commission: entryCommission + sellCommissionShare,
-        execs: [
-          { dt: entryDt, side: 'BUY',  qty: totalQty, price: costSum / totalQty, commission: entryCommission },
-          { dt: e.dt,    side: 'SELL', qty: totalQty, price: e.price,             commission: sellCommissionShare }
-        ]
-      });
     }
-    for (const stillOpen of openBuys) {
-      if (stillOpen.remaining <= 0) continue;
-      const parsed = parseOptionDescription(symbol);
-      // Synthesize an exit at SPX-cash intrinsic value if the contract has expired.
+
+    // Leftover open position at the end of the tape (cycle never returned to flat).
+    if (cycle.length && pos > EPS) {
+      const remaining = pos;
+      const firstDt = cycle[0].dt;
+      // Synthesize an exit at SPX-cash intrinsic value if the contract expired.
       const todayISO = new Date().toISOString().slice(0, 10);
-      const isZeroDTE = parsed.expiry && parsed.expiry === stillOpen.dt.slice(0, 10);
+      const isZeroDTE = parsed.expiry && parsed.expiry === firstDt.slice(0, 10);
       const expired = parsed.expiry && (parsed.expiry < todayISO || (parsed.expiry === todayISO && isZeroDTE));
       if (expired) {
         const exit_dt = `${parsed.expiry}T16:00:00`;
-        const buyComm = stillOpen.commPerUnit * stillOpen.remaining;
         let exitPx = 0;
         try {
           const settle = await settlementPrice({ right: parsed.right, strike: parsed.strike, expiry: parsed.expiry });
           if (settle != null && Number.isFinite(settle)) exitPx = Math.round(settle * 100) / 100;
         } catch { /* fall back to $0 worthless */ }
-        const syntheticExecs = [
-          { dt: stillOpen.dt, side: 'BUY', qty: stillOpen.remaining, price: stillOpen.price, commission: buyComm }
-        ];
-        // If the option settled with intrinsic value, record the cash settlement
-        // as a SELL execution. Without it, pnl.js (which sums executions) would
-        // report only the buy cost and miss the settlement credit.
-        if (exitPx > 0) {
-          syntheticExecs.push({ dt: exit_dt, side: 'SELL', qty: stillOpen.remaining, price: exitPx, commission: 0 });
-        }
-        trades.push({
-          symbol,
-          entry_dt: stillOpen.dt,
-          exit_dt,
-          quantity: stillOpen.remaining,
-          entry_price: stillOpen.price,
-          exit_price: exitPx,
-          commission: buyComm,
-          synthetic_exit: 1,
-          execs: syntheticExecs
-        });
+        // Record the cash settlement as a SELL of the remaining open qty — even a
+        // $0 worthless expiry. The zero-price sell adds no proceeds but makes the
+        // ladder net to flat (buys == sells), so the round trip reads as CLOSED
+        // for any consumer that reconciles buy/sell quantities, not just one that
+        // sums cash. Without it, worthless expiries linger as phantom "open" rows.
+        cycle.push({ symbol, dt: exit_dt, side: 'SELL', qty: remaining, price: exitPx, commission: 0 });
+        trades.push(buildRoundTrip(cycle, { synthetic_exit: 1, exit_dt }));
         const tag = exitPx > 0 ? `ITM settle @ $${exitPx}` : '$0 worthless';
-        errors.push(`auto-closed expired: ${symbol} entry ${stillOpen.dt} → exit ${exit_dt} (${tag})`);
+        errors.push(`auto-closed expired: ${symbol} entry ${firstDt} → exit ${exit_dt} (${tag}, qty ${remaining})`);
       } else {
-        errors.push(`unclosed open buy: ${symbol} ${stillOpen.dt} qty ${stillOpen.remaining} — recorded as open trade`);
-        trades.push({
-          symbol,
-          entry_dt: stillOpen.dt,
-          exit_dt: null,
-          quantity: stillOpen.remaining,
-          entry_price: stillOpen.price,
-          exit_price: null,
-          commission: stillOpen.commPerUnit * stillOpen.remaining,
-          execs: [{ dt: stillOpen.dt, side: 'BUY', qty: stillOpen.remaining, price: stillOpen.price, commission: stillOpen.commPerUnit * stillOpen.remaining }]
-        });
+        // Still open and not expired — record as an open trade (exit_dt null).
+        // quantity reflects current net exposure, not gross contracts traded.
+        errors.push(`unclosed open position: ${symbol} ${firstDt} qty ${remaining} — recorded as open trade`);
+        trades.push(buildRoundTrip(cycle, { exit_dt: null, exit_price: null, quantity: remaining }));
       }
     }
   }
 
-  // When a broker fragments a single buy across multiple closing sells at the
-  // same timestamp and same price, FIFO produces N round trips that share
-  // (symbol, entry_dt, exit_dt, exit_price). Snapshot the pre-existing matching
-  // IDs per key once, then consume them one per duplicate. Without this, trade
-  // #2 dedups against trade #1 just inserted in this batch and silently
-  // overwrites it — N partial fills collapse to 1, lost trades, wrong PnL.
-  const dedupKey = (t) => `${t.symbol}|${t.entry_dt}|${t.exit_dt ?? ''}|${t.exit_price ?? ''}`;
-  const existingByKey = new Map();
-  for (const t of trades) {
-    const k = dedupKey(t);
-    if (existingByKey.has(k)) continue;
-    const rows = t.exit_dt == null
-      ? db.prepare(`SELECT id FROM trades WHERE symbol = ? AND entry_dt = ? AND exit_dt IS NULL ORDER BY id`).all(t.symbol, t.entry_dt)
-      : db.prepare(`SELECT id FROM trades WHERE symbol = ? AND entry_dt = ? AND exit_dt = ? AND ABS(COALESCE(exit_price, -99999) - ?) < 0.00005 ORDER BY id`).all(t.symbol, t.entry_dt, t.exit_dt, t.exit_price ?? 0);
-    existingByKey.set(k, rows.map((r) => r.id));
+  // Resolve SPX cash-index price at entry/exit for the Strikes Analysis
+  // dashboard. Done OUTSIDE the DB transaction because it may read candle
+  // files / fetch Massive. Keyed by (entry_dt|exit_dt) since duplicate-by-
+  // content trades share the same timestamps.
+  let spxByTimes = new Map();
+  if (trades.length) {
+    const tagged = trades.map((t, i) => ({ id: `__${i}`, entry_dt: t.entry_dt, exit_dt: t.exit_dt }));
+    try {
+      const resolved = await resolveSpxForTrades(tagged);
+      for (const t of tagged) {
+        const r = resolved.get(t.id) || {};
+        spxByTimes.set(`${t.entry_dt}|${t.exit_dt ?? ''}`, r);
+      }
+    } catch { /* leave NULL — endpoint backfills lazily */ }
   }
+
+  // Rebuild policy for tape re-imports: FIFO output is not stable across runs.
+  // The same buys and sells can pair differently when a later upload adds more
+  // fills, or when same-minute rows arrive in a different order in the CSV.
+  // Keying dedup on (symbol, entry_dt, exit_dt, exit_price) lets reshuffled
+  // pairings look "new" while the previous pairings remain as orphan trades,
+  // double-counting PnL (May 2026: $1,620 phantom day).
+  //
+  // Fix: per (symbol, entry-date) group touched by this import, wipe prior
+  // import-sourced trades and re-insert the freshly-FIFO'd output. Manual
+  // trades (import_id IS NULL) are preserved.
+  const affectedScope = new Set();
+  for (const t of trades) {
+    if (t.entry_dt) affectedScope.add(`${t.symbol}|${t.entry_dt.slice(0,10)}`);
+  }
+  const deletePriorByScope = db.prepare(
+    `DELETE FROM trades WHERE symbol = ? AND date(entry_dt) = ? AND import_id IS NOT NULL`
+  );
 
   const previewTrades = [];
   const work = () => {
+    if (!dryRun) {
+      for (const key of affectedScope) {
+        const sep = key.lastIndexOf('|');
+        deletePriorByScope.run(key.slice(0, sep), key.slice(sep + 1));
+      }
+    }
     for (const t of trades) {
       const parsed = parseOptionDescription(t.symbol);
-      const queue = existingByKey.get(dedupKey(t));
-      const reuseId = queue && queue.length ? queue.shift() : null;
-      const id = reuseId ?? nextManualId();
-      const exists = !!reuseId;
+      const id = nextManualId();
+      const spx = spxByTimes.get(`${t.entry_dt}|${t.exit_dt ?? ''}`) || {};
       const tradeRow = {
         id,
         symbol: t.symbol,
@@ -557,19 +587,25 @@ async function importTape(rows, ctx) {
         commission: t.commission,
         notes: null,
         synthetic_exit: t.synthetic_exit ? 1 : 0,
-        import_id: importId
+        import_id: importId,
+        spx_at_entry: spx.spx_at_entry ?? null,
+        spx_at_exit: spx.spx_at_exit ?? null
       };
       if (dryRun) {
         previewTrades.push(tradeRow);
-        if (exists) updated++; else inserted++;
+        inserted++;
         continue;
       }
       insertTrade.run(tradeRow);
+      // nextManualId() can land on an ID that previously belonged to a deleted
+      // trade whose executions were left behind (orphans). Without clearing,
+      // pnl.js will sum the stale execs on top of the new ones and inflate
+      // gross/net. May 2026: two re-assigned IDs added +$1,614 of phantom P/L.
       clearExec.run(id);
       for (const e of t.execs) {
         insertExec.run({ trade_id: id, dt: e.dt, side: e.side, qty: e.qty, price: e.price, commission: e.commission });
       }
-      if (exists) updated++; else inserted++;
+      inserted++;
     }
   };
   if (dryRun) work();

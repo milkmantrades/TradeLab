@@ -42,3 +42,10 @@ public/data/clean-chart/SPX_*_trades.json
 # Build outputs — ship via GitHub Releases, not git.
 dist/
 build-cache/
+
+# Local research output and generated data: built from the private trade DB, never commit.
+analysis/
+data/flex/
+public/data/spx-options-full-day/
+public/data/spx-options-window/
+__pycache__/
